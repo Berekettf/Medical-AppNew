@@ -1,9 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ChevronLeft, PlusCircle, Upload } from "lucide-react";
+import Image from 'next/image';
+import Link from 'next/link';
+import { ChevronLeft, PlusCircle, Upload } from 'lucide-react';
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -11,16 +11,16 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 
 import {
   Table,
@@ -29,9 +29,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Textarea } from "@/components/ui/textarea";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+} from '@/components/ui/table';
+import { Textarea } from '@/components/ui/textarea';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 export default function EditProduct() {
   return (
@@ -116,18 +116,10 @@ export default function EditProduct() {
                         <Label htmlFor="price-1" className="sr-only">
                           Price
                         </Label>
-                        <Input
-                          id="price-1"
-                          type="number"
-                          defaultValue="99.99"
-                        />
+                        <Input id="price-1" type="number" defaultValue="99.99" />
                       </TableCell>
                       <TableCell>
-                        <ToggleGroup
-                          type="single"
-                          defaultValue="s"
-                          variant="outline"
-                        >
+                        <ToggleGroup type="single" defaultValue="s" variant="outline">
                           <ToggleGroupItem value="s">S</ToggleGroupItem>
                           <ToggleGroupItem value="m">M</ToggleGroupItem>
                           <ToggleGroupItem value="l">L</ToggleGroupItem>
@@ -146,18 +138,10 @@ export default function EditProduct() {
                         <Label htmlFor="price-2" className="sr-only">
                           Price
                         </Label>
-                        <Input
-                          id="price-2"
-                          type="number"
-                          defaultValue="99.99"
-                        />
+                        <Input id="price-2" type="number" defaultValue="99.99" />
                       </TableCell>
                       <TableCell>
-                        <ToggleGroup
-                          type="single"
-                          defaultValue="m"
-                          variant="outline"
-                        >
+                        <ToggleGroup type="single" defaultValue="m" variant="outline">
                           <ToggleGroupItem value="s">S</ToggleGroupItem>
                           <ToggleGroupItem value="m">M</ToggleGroupItem>
                           <ToggleGroupItem value="l">L</ToggleGroupItem>
@@ -176,18 +160,10 @@ export default function EditProduct() {
                         <Label htmlFor="price-3" className="sr-only">
                           Stock
                         </Label>
-                        <Input
-                          id="price-3"
-                          type="number"
-                          defaultValue="99.99"
-                        />
+                        <Input id="price-3" type="number" defaultValue="99.99" />
                       </TableCell>
                       <TableCell>
-                        <ToggleGroup
-                          type="single"
-                          defaultValue="s"
-                          variant="outline"
-                        >
+                        <ToggleGroup type="single" defaultValue="s" variant="outline">
                           <ToggleGroupItem value="s">S</ToggleGroupItem>
                           <ToggleGroupItem value="m">M</ToggleGroupItem>
                           <ToggleGroupItem value="l">L</ToggleGroupItem>
@@ -226,10 +202,7 @@ export default function EditProduct() {
                   <div className="grid gap-3">
                     <Label htmlFor="subcategory">Subcategory (optional)</Label>
                     <Select>
-                      <SelectTrigger
-                        id="subcategory"
-                        aria-label="Select subcategory"
-                      >
+                      <SelectTrigger id="subcategory" aria-label="Select subcategory">
                         <SelectValue placeholder="Select subcategory" />
                       </SelectTrigger>
                       <SelectContent>

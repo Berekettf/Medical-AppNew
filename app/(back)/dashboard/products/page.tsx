@@ -1,5 +1,5 @@
-import Products from "@/components/dashboard/Products/Products";
-import React from "react";
+import Products from '@/components/dashboard/Products/Products';
+import React from 'react';
 
 export default function page() {
   return (

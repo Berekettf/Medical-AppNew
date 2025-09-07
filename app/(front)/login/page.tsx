@@ -1,6 +1,6 @@
-import LoginWithBg from "@/components/auth/Login";
+import LoginWithBg from '@/components/auth/Login';
 //import LoginForm from "@/components/auth/LoginForm";
-import React from "react";
+import React from 'react';
 
 export default function page() {
   return (

@@ -1,8 +1,8 @@
-"use client";
-import React from "react";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import Link from "next/link";
-import { Briefcase, Dot } from "lucide-react";
+'use client';
+import React from 'react';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import Link from 'next/link';
+import { Briefcase, Dot } from 'lucide-react';
 
 const tags = Array.from({ length: 50 }, (_, i) => ({
   id: i + 1,

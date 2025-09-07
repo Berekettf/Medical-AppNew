@@ -1,16 +1,16 @@
-import React from "react";
-import SectionHeading from "./SectionHeading";
-import ToggleItem from "./ToggleItem";
-import Link from "next/link";
-import DoctorCard from "./DoctorCard";
-import { ArrowUpRight, Map } from "lucide-react";
-import DoctorsListCarousel from "./DoctorsListcarousel";
-import { Button } from "./ui/button";
+import React from 'react';
+import SectionHeading from './SectionHeading';
+import ToggleItem from './ToggleItem';
+import Link from 'next/link';
+import DoctorCard from './DoctorCard';
+import { ArrowUpRight, Map } from 'lucide-react';
+import DoctorsListCarousel from './DoctorsListcarousel';
+import { Button } from './ui/button';
 
 export default function DoctorsList({
-  title = "Telehealth Visit",
+  title = 'Telehealth Visit',
   isinPerson,
-  className = "bg-pink-100 dark:bg-blue-900 py-8 lg:py-24",
+  className = 'bg-pink-100 dark:bg-blue-900 py-8 lg:py-24',
 }: {
   title?: string;
   isinPerson?: boolean;
@@ -18,31 +18,31 @@ export default function DoctorsList({
 }) {
   const doctors = [
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
     {
-      name: "john",
+      name: 'john',
     },
   ];
   return (
@@ -51,10 +51,7 @@ export default function DoctorsList({
         <SectionHeading title={title} />
         <div className="py-4 flex items-center justify-between">
           {isinPerson ? (
-            <Link
-              href=""
-              className="text-blue-500 font-semibold text-sm flex items-center"
-            >
+            <Link href="" className="text-blue-500 font-semibold text-sm flex items-center">
               <Map className="mr-2 flex-shrink-0 w-4 h-4" />
               <span>Map View</span>
             </Link>

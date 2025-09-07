@@ -1,16 +1,16 @@
-"use client";
-import { type BiodataFormProps } from "@/types/types";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState } from "react";
-import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
-import { DatePickerInput } from "../formInput/DatePickerInput";
-import RadioInput from "../formInput/RadioInput";
-import NumberTrackingGenereter from "@/lib/NumberTracking";
-import { createDoctorProfile } from "@/actions/onboarding";
-import { useOnBoardingContext } from "@/context/context";
+'use client';
+import { type BiodataFormProps } from '@/types/types';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import { DatePickerInput } from '../formInput/DatePickerInput';
+import RadioInput from '../formInput/RadioInput';
+import NumberTrackingGenereter from '@/lib/NumberTracking';
+import { createDoctorProfile } from '@/actions/onboarding';
+import { useOnBoardingContext } from '@/context/context';
 
 export type StepInputProps = {
   page: string;
@@ -27,7 +27,7 @@ export default function BiodataForm({
   page,
   title,
   description,
-  formId=""
+  formId = '',
 }: StepInputProps) {
   const [dob, setDob] = useState<Date>();
   const [isLoading, setIsLoading] = useState(false);
@@ -39,54 +39,46 @@ export default function BiodataForm({
     formState: { errors },
   } = useForm<BiodataFormProps>();
 
-  const {
-    truckingNumber,
-    setTruckingNumber,
-    doctorProfileId,
-    setDoctorProfileId,
-  } = useOnBoardingContext();
+  const { truckingNumber, setTruckingNumber, doctorProfileId, setDoctorProfileId } =
+    useOnBoardingContext();
 
-  console.log(truckingNumber, setTruckingNumber,doctorProfileId, setDoctorProfileId);
   const genderOptions = [
     {
-      label: "Male",
-      value: "male",
+      label: 'Male',
+      value: 'male',
     },
     {
-      label: "Female",
-      value: "female",
+      label: 'Female',
+      value: 'female',
     },
   ];
 
   async function onSubmit(data: BiodataFormProps) {
     setIsLoading(true);
     if (!dob) {
-      toast.error("please select your DOB");
+      toast.error('please select your DOB');
       return;
     }
     data.trackingNumber = NumberTrackingGenereter();
     data.userId = userId;
     data.dob = dob;
     data.page = page;
-    console.log(data);
+
     //setIsLoading(true);
 
     try {
       const res = await createDoctorProfile(data);
-  
-      if (res.status==201){
-      setIsLoading(false);
-      setTruckingNumber(res.data?.trackingNumber??"");
-      setDoctorProfileId(res.data?.id??"");
-      router.push(`/onboarding/${userId}?page=${nextPage}`);
-      setIsLoading(false);
-      }else{
-           setIsLoading(false)
+
+      if (res.status == 201) {
+        setIsLoading(false);
+        setTruckingNumber(res.data?.trackingNumber ?? '');
+        setDoctorProfileId(res.data?.id ?? '');
+        router.push(`/onboarding/${userId}?page=${nextPage}`);
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
       }
-      
-    } catch (error) {
-      console.log("An unexpected error occurred:", error);
-    }
+    } catch (error) {}
   }
   return (
     <div className="w-full">

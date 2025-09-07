@@ -1,18 +1,18 @@
-"use client";
-import { type RegisterInputProps } from "@/types/types";
-import Link from "next/link";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState } from "react";
-import { createUser } from "@/actions/users";
-import toast from "react-hot-toast";
-import { Button } from "../ui/button";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
+'use client';
+import { type RegisterInputProps } from '@/types/types';
+import Link from 'next/link';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState } from 'react';
+import { createUser } from '@/actions/users';
+import toast from 'react-hot-toast';
+import { Button } from '../ui/button';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export default function RegisterWithBg({
-  role = "USER",
+  role = 'USER',
 }: {
   role?: string | string[] | undefined;
 }) {
@@ -32,23 +32,20 @@ export default function RegisterWithBg({
     try {
       const user = await createUser(data);
       if (user && user.status === 200) {
-        console.log("user created secesssfully");
         reset();
         setIsLoading(false);
-        toast.success("user created succesfully");
-        if (role === "DOCTOR") {
+        toast.success('user created succesfully');
+        if (role === 'DOCTOR') {
           router.push(`/onboarding/${user.data?.id}`);
         } else {
           router.push('/login');
-          {/**`/verify-account/${user.data?.id}` when verify account works*/} 
-          console.log(user.data);
+          {
+            /**`/verify-account/${user.data?.id}` when verify account works*/
+          }
         }
       } else {
-        console.log(user.error);
       }
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   }
 
   return (

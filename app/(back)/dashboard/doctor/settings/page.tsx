@@ -1,9 +1,9 @@
-import React from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import Availability from "@/components/dashboard/doctor/Availability";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { getDoctorProfileById } from "@/actions/onboarding";
+import React from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import Availability from '@/components/dashboard/doctor/Availability';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { getDoctorProfileById } from '@/actions/onboarding';
 
 export default async function page() {
   const session = await getServerSession(authOptions);

@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils";
-import React from "react";
+import { cn } from '@/lib/utils';
+import React from 'react';
 
 type RadioInputProps = {
   name: string;
@@ -17,20 +17,20 @@ export type RadioOptions = {
 
 export default function RadioInput({
   name,
-  className = "col-span-full",
+  className = 'col-span-full',
   register,
   title,
   errors,
   radioOptions,
 }: RadioInputProps) {
   return (
-    <div className={cn("grid w-full gap-1.5", className)}>
+    <div className={cn('grid w-full gap-1.5', className)}>
       <h3 className="font-normal text-gray-900 dark:text-white">{title}</h3>
       <ul className="items-center w-full text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg sm:flex dark:bg-gray-700 dark:border-gray-600 dark:text-white">
         {radioOptions.map((radio, r) => {
           return (
             <li
-              key={radio.value} 
+              key={radio.value}
               className="w-full border-b border-gray-200 sm:border-b-0 sm:border-r dark:border-gray-600"
             >
               <div className="flex items-center ps-3">
@@ -53,9 +53,7 @@ export default function RadioInput({
           );
         })}
       </ul>
-      {errors[`${name}`] && (
-        <span className="text-red-600 text-sm">{title} is required</span>
-      )}
+      {errors[`${name}`] && <span className="text-red-600 text-sm">{title} is required</span>}
     </div>
   );
 }

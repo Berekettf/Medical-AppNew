@@ -1,17 +1,17 @@
-import { Loader2 } from "lucide-react";
-import React from "react";
-import { Button } from "../ui/button";
+import { Loader2 } from 'lucide-react';
+import React from 'react';
+import { Button } from '../ui/button';
 
 type submitButtonProps = {
   title: string;
-  buttonType?: "submit";
+  buttonType?: 'submit';
   isLoading: boolean;
   LoadingTitle: string;
 };
 
 export default function SubmitButton({
   title,
-  buttonType = "submit",
+  buttonType = 'submit',
   isLoading = false,
   LoadingTitle,
 }: submitButtonProps) {

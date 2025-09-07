@@ -1,54 +1,52 @@
-import { Plus, X } from "lucide-react";
-import React, { useState } from "react";
+import { Plus, X } from 'lucide-react';
+import React, { useState } from 'react';
 
 export default function Friday() {
-  const [selectedTimes, setSelectedTimes] = useState([
-    "08:00 AM",
-    "09:00 AM",
-    "08:00 AM",
-  ]);
+  const [selectedTimes, setSelectedTimes] = useState(['08:00 AM', '09:00 AM', '08:00 AM']);
 
   const [loading, setLoading] = useState(false);
 
   const timeArary = [
-    "08:00 AM",
-    "09:00 AM",
-    "10:00 AM",
-    "11:00 AM",
-    "12:00 PM",
-    "01:00 PM",
-    "02:00 PM",
-    "03:00 PM",
+    '08:00 AM',
+    '09:00 AM',
+    '10:00 AM',
+    '11:00 AM',
+    '12:00 PM',
+    '01:00 PM',
+    '02:00 PM',
+    '03:00 PM',
   ];
-function removeTime(time: string){
-    setSelectedTimes(selectedTimes.filter((t) => t!== time));
-  
-}
-function addTime(time: string){
-    if (!selectedTimes.includes(time)){
-        setSelectedTimes([...selectedTimes, time]);
+  function removeTime(time: string) {
+    setSelectedTimes(selectedTimes.filter((t) => t !== time));
+  }
+  function addTime(time: string) {
+    if (!selectedTimes.includes(time)) {
+      setSelectedTimes([...selectedTimes, time]);
     }
-}
-  function addAll(){
+  }
+  function addAll() {
     setSelectedTimes(timeArary);
   }
-  function clearAll(){
+  function clearAll() {
     setSelectedTimes([]);
   }
-
 
   return (
     <div className="p-6 gap-3 flex border border-gray-200">
       <div className=" px-6 border-r border-gray-200">
         <h2 className="mb-3 px-6">Select your friday Availability</h2>
         <div className="grid grid-cols-3 gap-2 ">
-          <button onClick={addAll} className="flex border border-gray-200 bg-slate-50 items-center p-2 gap-1 rounded-sm text-sm ">
+          <button
+            onClick={addAll}
+            className="flex border border-gray-200 bg-slate-50 items-center p-2 gap-1 rounded-sm text-sm "
+          >
             add All
             <Plus className="w-4 h-4" />
           </button>
           {timeArary.map((time, t) => {
             return (
-              <button onClick={()=>addTime(time)}
+              <button
+                onClick={() => addTime(time)}
                 className="flex border border-gray-200 bg-slate-50 gap-1 items-center p-2 rounded-sm text-sm"
                 key={t}
               >
@@ -67,7 +65,7 @@ function addTime(time: string){
               <button
                 className="flex border border-gray-200 bg-slate-50 gap-1 items-center p-2 rounded-sm text-sm"
                 key={t}
-                onClick={()=>removeTime(time)}
+                onClick={() => removeTime(time)}
               >
                 {time}
                 <X className="w-4 h-4" />
@@ -86,9 +84,12 @@ function addTime(time: string){
                 Save Settinng
               </button>
             )}
-            <button onClick={clearAll} className="border gap-1 border-red-200 items-center flex p-2 rounded-sm text-sm">
-                clearAll
-                <X className="w-4 h-4"/>
+            <button
+              onClick={clearAll}
+              className="border gap-1 border-red-200 items-center flex p-2 rounded-sm text-sm"
+            >
+              clearAll
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}

@@ -1,4 +1,4 @@
-import Setting from "@/components/dashboard/setting/Setting";
+import Setting from '@/components/dashboard/setting/Setting';
 
 export default function Page() {
   return (

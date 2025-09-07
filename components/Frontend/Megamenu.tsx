@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import Link from "next/link";
+import * as React from 'react';
+import Link from 'next/link';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,145 +12,144 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import { usePathname } from "next/navigation";
+} from '@/components/ui/navigation-menu';
+import { usePathname } from 'next/navigation';
 
 const components: { title: string; href: string; description: string }[] = [
   {
-    title: "Alert Dialog",
-    href: "/docs/primitives/alert-dialog",
+    title: 'Alert Dialog',
+    href: '/docs/primitives/alert-dialog',
     description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
+      'A modal dialog that interrupts the user with important content and expects a response.',
   },
   {
-    title: "Hover Card",
-    href: "/docs/primitives/hover-card",
-    description:
-      "For sighted users to preview content available behind a link.",
+    title: 'Hover Card',
+    href: '/docs/primitives/hover-card',
+    description: 'For sighted users to preview content available behind a link.',
   },
   {
-    title: "Progress",
-    href: "/docs/primitives/progress",
+    title: 'Progress',
+    href: '/docs/primitives/progress',
     description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+      'Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.',
   },
   {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
+    title: 'Scroll-area',
+    href: '/docs/primitives/scroll-area',
+    description: 'Visually or semantically separates content.',
   },
   {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
+    title: 'Tabs',
+    href: '/docs/primitives/tabs',
     description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      'A set of layered sections of content—known as tab panels—that are displayed one at a time.',
   },
   {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
+    title: 'Tooltip',
+    href: '/docs/primitives/tooltip',
     description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      'A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.',
   },
 ];
 
 const megaMenu = [
   {
-    title: "Top Booked",
+    title: 'Top Booked',
     services: [
       {
-        title: "In-person doctor visit",
-        slug: "in-person-doctor-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'In-person doctor visit',
+        slug: 'in-person-doctor-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Telehealth appointment",
-        slug: "telehealth",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Telehealth appointment',
+        slug: 'telehealth',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Online consultation",
-        slug: "online-consultation",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Online consultation',
+        slug: 'online-consultation',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Home visit service",
-        slug: "home-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Home visit service',
+        slug: 'home-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
     ],
   },
   {
-    title: "Doctors",
+    title: 'Doctors',
     services: [
       {
-        title: "In-person doctor visit",
-        slug: "in-person-doctor-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'In-person doctor visit',
+        slug: 'in-person-doctor-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Telehealth appointment",
-        slug: "telehealth",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Telehealth appointment',
+        slug: 'telehealth',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Online consultation",
-        slug: "online-consultation",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Online consultation',
+        slug: 'online-consultation',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Home visit service",
-        slug: "home-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Home visit service',
+        slug: 'home-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
     ],
   },
   {
-    title: "Specialist",
+    title: 'Specialist',
     services: [
       {
-        title: "In-person doctor visit",
-        slug: "in-person-doctor-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'In-person doctor visit',
+        slug: 'in-person-doctor-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Telehealth appointment",
-        slug: "telehealth",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Telehealth appointment',
+        slug: 'telehealth',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Online consultation",
-        slug: "online-consultation",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Online consultation',
+        slug: 'online-consultation',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Home visit service",
-        slug: "home-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Home visit service',
+        slug: 'home-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
     ],
   },
   {
-    title: "Symptoms",
+    title: 'Symptoms',
     services: [
       {
-        title: "In-person doctor visit",
-        slug: "in-person-doctor-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'In-person doctor visit',
+        slug: 'in-person-doctor-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Telehealth appointment",
-        slug: "telehealth",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Telehealth appointment',
+        slug: 'telehealth',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Online consultation",
-        slug: "online-consultation",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Online consultation',
+        slug: 'online-consultation',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
       {
-        title: "Home visit service",
-        slug: "home-visit",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        title: 'Home visit service',
+        slug: 'home-visit',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
       },
     ],
   },
@@ -170,7 +169,7 @@ export default function Megamenu() {
                     <ListItem
                       key={component.title}
                       title={component.title}
-                      href={"/sevices${component.slug}"}
+                      href={'/sevices${component.slug}'}
                     >
                       {component.description}
                     </ListItem>
@@ -185,28 +184,25 @@ export default function Megamenu() {
   );
 }
 
-const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
-  return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className
-          )}
-          {...props}
-        >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
-  );
-});
-ListItem.displayName = "ListItem";
+const ListItem = React.forwardRef<React.ElementRef<'a'>, React.ComponentPropsWithoutRef<'a'>>(
+  ({ className, title, children, ...props }, ref) => {
+    return (
+      <li>
+        <NavigationMenuLink asChild>
+          <a
+            ref={ref}
+            className={cn(
+              'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+              className
+            )}
+            {...props}
+          >
+            <div className="text-sm font-medium leading-none">{title}</div>
+            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">{children}</p>
+          </a>
+        </NavigationMenuLink>
+      </li>
+    );
+  }
+);
+ListItem.displayName = 'ListItem';

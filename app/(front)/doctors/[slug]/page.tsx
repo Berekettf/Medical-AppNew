@@ -1,7 +1,7 @@
-import DoctorDetails from "@/components/DoctorDetails";
-import FixedBookButton from "@/components/FixedBookButton";
-import Image from "next/image";
-import React from "react";
+import DoctorDetails from '@/components/DoctorDetails';
+import FixedBookButton from '@/components/FixedBookButton';
+import Image from 'next/image';
+import React from 'react';
 
 export default function page() {
   return (
@@ -14,9 +14,7 @@ export default function page() {
                 <h2 className="font-bold uppercase text-2xl tracking-widest">
                   Dr. Agegnehu Belay, PA-C
                 </h2>
-                <span className="text-gray-500 uppercase text-xs">
-                  adult health
-                </span>
+                <span className="text-gray-500 uppercase text-xs">adult health</span>
               </div>
               <div className="py-3">
                 <p>in person doctor visit</p>

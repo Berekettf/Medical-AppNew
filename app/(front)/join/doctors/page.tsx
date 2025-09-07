@@ -1,57 +1,48 @@
-import Image from "next/image";
-import React from "react";
-import { CustomButton } from "@/components/CustomButton";
-import { Check } from "lucide-react";
-import {
-  CustomAccordion,
-  FAQItem,
-} from "@/components/Frontend/CustomAccordion";
-import Pricing from "@/components/Frontend/Pricing";
+import Image from 'next/image';
+import React from 'react';
+import { CustomButton } from '@/components/CustomButton';
+import { Check } from 'lucide-react';
+import { CustomAccordion, FAQItem } from '@/components/Frontend/CustomAccordion';
+import Pricing from '@/components/Frontend/Pricing';
 
 export default function page() {
   const features = [
-    " Medical App brings patients to you",
-    "Seamless e-prescribing experience",
-    " Integrated clinical note-taking",
+    ' Medical App brings patients to you',
+    'Seamless e-prescribing experience',
+    ' Integrated clinical note-taking',
   ];
-  const steps = [
-    "List your practice",
-    "Create competitive offerings",
-    "Start seeing patients",
-  ];
+  const steps = ['List your practice', 'Create competitive offerings', 'Start seeing patients'];
   const cards = [
     {
-      title: "Begin your Journy",
-      description:
-        " Start a new application to join our network healthcary provider.",
-      link: "/register?role=DOCTOR&plan=free",
-      linkTitle: "Start a new Application",
+      title: 'Begin your Journy',
+      description: ' Start a new application to join our network healthcary provider.',
+      link: '/register?role=DOCTOR&plan=free',
+      linkTitle: 'Start a new Application',
     },
     {
-      title: "Resume Application",
+      title: 'Resume Application',
       description:
-        " Pick up where you left off and complete your onboarding process schedule for physical approval",
-      link: "/onboarding/resume",
-      linkTitle: "Continue your Application",
+        ' Pick up where you left off and complete your onboarding process schedule for physical approval',
+      link: '/onboarding/resume',
+      linkTitle: 'Continue your Application',
     },
     {
-      title: "Schedule a Call",
-      description: "Arrange a time for call to finalize your application",
-      link: "/",
-      linkTitle: "Schedule a Call",
+      title: 'Schedule a Call',
+      description: 'Arrange a time for call to finalize your application',
+      link: '/',
+      linkTitle: 'Schedule a Call',
     },
     {
-      title: "Truck your Progress",
-      description:
-        "Mentor the status of your application and approvals in real time",
-      link: "/",
-      linkTitle: "Check Status",
+      title: 'Truck your Progress',
+      description: 'Mentor the status of your application and approvals in real time',
+      link: '/',
+      linkTitle: 'Check Status',
     },
   ];
 
   const faqs: FAQItem[] = [
     {
-      qn: "how do i sign up for Medical App?",
+      qn: 'how do i sign up for Medical App?',
       ans: (
         <div>
           You can sign up by visiting our website and clicking on the
@@ -65,15 +56,15 @@ export default function page() {
       ),
     },
     {
-      qn: "Can I use Medical App on multiple devices?",
-      ans: "Yes, You can access our app from any device with an internet connection",
+      qn: 'Can I use Medical App on multiple devices?',
+      ans: 'Yes, You can access our app from any device with an internet connection',
     },
     {
-      qn: "Is my data secured on the Medical App?",
-      ans: "Absolutly, we prioritize the privace and security of your data",
+      qn: 'Is my data secured on the Medical App?',
+      ans: 'Absolutly, we prioritize the privace and security of your data',
     },
     {
-      qn: "how can i reset my passwords?",
+      qn: 'how can i reset my passwords?',
       ans: "To reset your password, go to the login page and click on the 'Forget Password' link. follow the prompts to reset your password",
     },
   ];
@@ -83,15 +74,13 @@ export default function page() {
         <div className="max-w-6xl gap-4 mx-auto grid grid-cols-1 md:grid-cols-2">
           <div className="">
             <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
-              Build a thriving{" "}
-              <span className="text-blue-600 font-semibold">direct-pay</span>{" "}
+              Build a thriving <span className="text-blue-600 font-semibold">direct-pay</span>{' '}
               practice with Medical App.
             </h1>
             <p className="py-4">
-              Welcome to Medical App, where connecting with patient is made
-              easier than ever before. our platform streamlines the process of
-              managing appointments, providing care remotly, and keeping track
-              of patient records.
+              Welcome to Medical App, where connecting with patient is made easier than ever before.
+              our platform streamlines the process of managing appointments, providing care remotly,
+              and keeping track of patient records.
             </p>
             <CustomButton
               title="List Your Practice"
@@ -109,13 +98,7 @@ export default function page() {
               })}
             </div>
           </div>
-          <Image
-            className="w-full"
-            src="/4.png"
-            alt=""
-            width={1170}
-            height={848}
-          />
+          <Image className="w-full" src="/4.png" alt="" width={1170} height={848} />
         </div>
       </section>
       <section className="py-12 px-4">
@@ -130,11 +113,7 @@ export default function page() {
           <div className="">
             <h2 className="sm:text-4xl text-3xl ">
               Join Medical App to increase your
-              <span className="text-blue-600 font-semibold">
-                {" "}
-                revenue{" "}
-              </span>{" "}
-              today.
+              <span className="text-blue-600 font-semibold"> revenue </span> today.
             </h2>
             <div className="py-6">
               {steps.map((feature, f) => {
@@ -149,12 +128,8 @@ export default function page() {
             <div className="grid grid-cols-2 gap-4 py-6">
               {cards.map((card, c) => (
                 <div key={c} className="bg-blue-900 p-4 rounded-lg shadow-2xl">
-                  <h3 className="text-white text-2xl font-semibold">
-                    {card.title}
-                  </h3>
-                  <p className="text-gray-400 text-xs py-3">
-                    {card.description}
-                  </p>
+                  <h3 className="text-white text-2xl font-semibold">{card.title}</h3>
+                  <p className="text-gray-400 text-xs py-3">{card.description}</p>
                   <CustomButton
                     title={card.linkTitle}
                     href={card.link}

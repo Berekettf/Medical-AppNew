@@ -1,15 +1,15 @@
-import { UploadDropzone } from "@/utils/uploadthing";
-import { Pencil } from "lucide-react";
-import Image from "next/image";
-import React from "react";
-import toast from "react-hot-toast";
+import { UploadDropzone } from '@/utils/uploadthing';
+import { Pencil } from 'lucide-react';
+import Image from 'next/image';
+import React from 'react';
+import toast from 'react-hot-toast';
 
 export default function ImageInput({
   label,
-  imageUrl = "",
+  imageUrl = '',
   setImageUrl,
-  className = "col-span-full",
-  endpoint = "",
+  className = 'col-span-full',
+  endpoint = '',
 }: {
   label: string;
   imageUrl: string;
@@ -28,7 +28,7 @@ export default function ImageInput({
         </label>
         {imageUrl && (
           <button
-            onClick={() => setImageUrl("")}
+            onClick={() => setImageUrl('')}
             type="button"
             className="flex space-x-2 bg-slate-900 rounded-md shadow text-slate-50 py-2 px-4"
           >
@@ -51,13 +51,10 @@ export default function ImageInput({
           endpoint={`${endpoint}` as any}
           onClientUploadComplete={(res: any) => {
             setImageUrl(res[0].url);
-            toast.success("Image uploaded successfully!");
-            console.log("files:", res);
-            console.log("upload complate");
+            toast.success('Image uploaded successfully!');
           }}
           onUploadError={(error: any) => {
-            toast.error("image upload failed, try again");
-            console.log(`ERROR: ${error.message}`, error);
+            toast.error('image upload failed, try again');
           }}
         />
       )}

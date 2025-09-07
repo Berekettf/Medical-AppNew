@@ -14,11 +14,21 @@ export type Option = {
   value: string;
 };
 
-export default function SelectInput({ title, optionTitle, options, className, selectedOption, setSelectedOption }: SelectInputProps) {
+export default function SelectInput({
+  title,
+  optionTitle,
+  options,
+  className,
+  selectedOption,
+  setSelectedOption,
+}: SelectInputProps) {
   return (
     <div>
       <form className="max-w-sm mx-auto">
-        <label htmlFor="select-input" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+        <label
+          htmlFor="select-input"
+          className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >
           {title}
         </label>
         <select

@@ -69,8 +69,8 @@
   }
 }
 
-.linear-bg{
-  background: url("/doctor.png");
+.linear-bg {
+  background: url('/doctor.png');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center center;

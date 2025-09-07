@@ -1,52 +1,44 @@
-import { Stethoscope, Video } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import { Stethoscope, Video } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
 
-export default function DoctorCard({
-  isinPerson = false,
-}: {
-  isinPerson?: boolean;
-}) {
+export default function DoctorCard({ isinPerson = false }: { isinPerson?: boolean }) {
   const timeStamps = [
     {
-      time: "8:40",
-      period: "am",
+      time: '8:40',
+      period: 'am',
     },
     {
-      time: "9:30",
-      period: "am",
+      time: '9:30',
+      period: 'am',
     },
     {
-      time: "10:00",
-      period: "am",
+      time: '10:00',
+      period: 'am',
     },
     {
-      time: "1:30",
-      period: "pm",
+      time: '1:30',
+      period: 'pm',
     },
     {
-      time: "3:40",
-      period: "pm",
+      time: '3:40',
+      period: 'pm',
     },
     {
-      time: "4:30",
-      period: "pm",
+      time: '4:30',
+      period: 'pm',
     },
     {
-      time: "5:40",
-      period: "pm",
+      time: '5:40',
+      period: 'pm',
     },
   ];
   return (
     <div className="border border-gray-200 dark:bg-slate-800 dark:border-slate-600 bg-white inline-flex flex-col py-6 px-4 rounded-md hover:border-gray-400 duration-300 transition-all">
       <Link href="/doctors/slug">
-        <h2 className="font-bold uppercase text-2xl tracking-widest">
-          Dr. Agegnehu Belay, PA-C
-        </h2>
-        {isinPerson && (
-          <p className="py-3">7485 Kink George VI, Anbessa gebi</p>
-        )}
+        <h2 className="font-bold uppercase text-2xl tracking-widest">Dr. Agegnehu Belay, PA-C</h2>
+        {isinPerson && <p className="py-3">7485 Kink George VI, Anbessa gebi</p>}
         <div className="flex items-center gap-4 py-4">
           <div className="relative">
             <Image
@@ -67,15 +59,13 @@ export default function DoctorCard({
               <Stethoscope className="w-4 h-4 mr-2 flex-shrink-0" />
               <span>Family Medicine</span>
             </p>
-            <p className="bg-green-200 py-3 px-6 uppercase dark:text-slate-900">
-              Available Today
-            </p>
+            <p className="bg-green-200 py-3 px-6 uppercase dark:text-slate-900">Available Today</p>
           </div>
         </div>
       </Link>
       <div className="pt-6 border-t border-gray-200 dark:border-gray-600">
         <h3 className="flex items-center justify-between">
-          <span className="text-gray-600 dark:text-gray-400">Sun, Aug 18</span>{" "}
+          <span className="text-gray-600 dark:text-gray-400">Sun, Aug 18</span>{' '}
           <span className="font-bold">120birr</span>
         </h3>
         <div className="py-3 grid grid-cols-3 gap-2">

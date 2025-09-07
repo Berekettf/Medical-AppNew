@@ -1,6 +1,6 @@
-import React from "react";
-import ServiceCard from "./ServiceCard";
-import { ServicesProps } from "@/types/types";
+import React from 'react';
+import ServiceCard from './ServiceCard';
+import { ServicesProps } from '@/types/types';
 
 export default function ServiceList({ data }: { data: ServicesProps[] }) {
   return (

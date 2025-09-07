@@ -1,8 +1,8 @@
-import { UploadDropzone } from "@/utils/uploadthing";
-import { XCircle } from "lucide-react";
-import Image from "next/image";
-import React from "react";
-import toast from "react-hot-toast";
+import { UploadDropzone } from '@/utils/uploadthing';
+import { XCircle } from 'lucide-react';
+import Image from 'next/image';
+import React from 'react';
+import toast from 'react-hot-toast';
 
 type MultipleImageInputProps = {
   label: string;
@@ -16,13 +16,11 @@ export default function MultipleImageInput({
   label,
   imageUrls,
   setImageUrl,
-  className = "col-span-full",
-  endpoint = "",
+  className = 'col-span-full',
+  endpoint = '',
 }: MultipleImageInputProps) {
   function handleImageRemove(imageIndex: any) {
-    const updatedImages = imageUrls.filter(
-      (image, index) => index !== imageIndex
-    );
+    const updatedImages = imageUrls.filter((image, index) => index !== imageIndex);
     setImageUrl(updatedImages);
   }
   return (
@@ -45,7 +43,7 @@ export default function MultipleImageInput({
                   type="button"
                   className="flex space-x-2 bg-slate-900 rounded-md shadow text-slate-50 py-2 px-4"
                 >
-                    <XCircle className=""/>
+                  <XCircle className="" />
                 </button>
                 <Image
                   src={imageurl}
@@ -63,13 +61,10 @@ export default function MultipleImageInput({
           endpoint={`${endpoint}` as any}
           onClientUploadComplete={(res: any) => {
             setImageUrl(res[0].url);
-            toast.success("Image uploaded successfully!");
-            console.log("files:", res);
-            console.log("upload complate");
+            toast.success('Image uploaded successfully!');
           }}
           onUploadError={(error: any) => {
-            toast.error("image upload failed, try again");
-            console.log(`ERROR: ${error.message}`, error);
+            toast.error('image upload failed, try again');
           }}
         />
       )}

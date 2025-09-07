@@ -1,7 +1,7 @@
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { ServicesProps } from "@/types/types";
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ServicesProps } from '@/types/types';
 
 export default function ServiceCard({ service }: { service: ServicesProps }) {
   return (

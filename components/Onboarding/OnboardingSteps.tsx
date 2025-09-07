@@ -1,26 +1,26 @@
-"use client";
-import React from "react";
-import { useSearchParams } from "next/navigation";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-import BiodataForm from "./BiodataForm";
-import ProfileInfoForm from "./ProfileInfoForm";
-import ContactInfoForm from "./ContactInfoForm";
-import PracticeInfoForm from "./PracticeInfoForm";
-import EducationInfo from "./EducationInfo";
-import AdditionalForm from "./AdditionalForm";
-import { useOnBoardingContext } from "@/context/context";
+'use client';
+import React from 'react';
+import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
+import BiodataForm from './BiodataForm';
+import ProfileInfoForm from './ProfileInfoForm';
+import ContactInfoForm from './ContactInfoForm';
+import PracticeInfoForm from './PracticeInfoForm';
+import EducationInfo from './EducationInfo';
+import AdditionalForm from './AdditionalForm';
+import { useOnBoardingContext } from '@/context/context';
 
 export default function OnboardingSteps({ id }: { id: string }) {
   const searchParams = useSearchParams();
-  const page = searchParams.get("page") ?? "bio-data"; // Default to "bio-data"
+  const page = searchParams.get('page') ?? 'bio-data'; // Default to "bio-data"
 
   const { truckingNumber, doctorProfileId } = useOnBoardingContext();
 
   const steps = [
     {
-      title: "Bio Data",
-      page: "bio-data",
+      title: 'Bio Data',
+      page: 'bio-data',
       component: (
         <BiodataForm
           userId={id}
@@ -33,8 +33,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
       ),
     },
     {
-      title: "Profile Information",
-      page: "profile",
+      title: 'Profile Information',
+      page: 'profile',
       component: (
         <ProfileInfoForm
           title="Profile Information"
@@ -47,8 +47,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
       ),
     },
     {
-      title: "Contact Information",
-      page: "contact",
+      title: 'Contact Information',
+      page: 'contact',
       component: (
         <ContactInfoForm
           title="Contact Information"
@@ -62,8 +62,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
     },
 
     {
-      title: "Education Information",
-      page: "education",
+      title: 'Education Information',
+      page: 'education',
       component: (
         <EducationInfo
           title="Educational Information"
@@ -76,8 +76,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
       ),
     },
     {
-      title: "Practice Information",
-      page: "practice",
+      title: 'Practice Information',
+      page: 'practice',
       component: (
         <PracticeInfoForm
           title="Practice Information"
@@ -90,8 +90,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
       ),
     },
     {
-      title: "Additional Information",
-      page: "additional",
+      title: 'Additional Information',
+      page: 'additional',
       component: (
         <AdditionalForm
           title="Additional Information"
@@ -102,7 +102,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
         />
       ),
     },
-    {/*{
+    {
+      /*{
       title: "Availability",
       page: "availability",
       component: (
@@ -114,7 +115,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
           userId={id}
         />
       ),
-    },*/}
+    },*/
+    },
   ];
 
   const currentStep = steps.find((step) => step.page === page);
@@ -127,8 +129,8 @@ export default function OnboardingSteps({ id }: { id: string }) {
             key={i}
             href={`/onboarding/${id}?page=${item.page}`}
             className={cn(
-              "block whitespace-nowrap py-3 px-4 bg-slate-300 text-slate-800 shadow-inner text-sm",
-              item.page === page ? "bg-teal-800 text-slate-100" : ""
+              'block whitespace-nowrap py-3 px-4 bg-slate-300 text-slate-800 shadow-inner text-sm',
+              item.page === page ? 'bg-teal-800 text-slate-100' : ''
             )}
           >
             {item.title}
@@ -136,13 +138,12 @@ export default function OnboardingSteps({ id }: { id: string }) {
         ))}
       </div>
       <div className="col-span-full sm:col-span-10 bg-slate-100 p-4 dark:text-slate-800">
-        {truckingNumber&& <p className="border-b border-gray-200 pb-2 text-teal-600">
-          Your trucking number is:{" "}
-          <span className="font-semibold">{truckingNumber}</span>{" "}
-          <span className="text-xs">
-            (use this to check the status or resume application).
-          </span>
-        </p>}
+        {truckingNumber && (
+          <p className="border-b border-gray-200 pb-2 text-teal-600">
+            Your trucking number is: <span className="font-semibold">{truckingNumber}</span>{' '}
+            <span className="text-xs">(use this to check the status or resume application).</span>
+          </p>
+        )}
         {currentStep?.component}
       </div>
     </div>

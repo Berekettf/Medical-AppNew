@@ -1,20 +1,12 @@
-"use client";
+'use client';
 
-import {
-  AlarmClock,
-  Bell,
-  Home,
-  Mail,
-  Package2,
-  Settings,
-  Users,
-} from "lucide-react";
-import Link from "next/link";
-import React from "react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { usePathname } from "next/navigation";
-import { Session } from "next-auth";
+import { AlarmClock, Bell, Home, Mail, Package2, Settings, Users } from 'lucide-react';
+import Link from 'next/link';
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
+import { Session } from 'next-auth';
 
 export default function Sidebar({ session }: { session: Session }) {
   const { user } = session;
@@ -22,35 +14,35 @@ export default function Sidebar({ session }: { session: Session }) {
   const pathname = usePathname();
   const roles = {
     USER: [
-      { name: "Dashboard", path: "/dashboard", icon: Home },
+      { name: 'Dashboard', path: '/dashboard', icon: Home },
       {
-        name: "my appointments",
-        path: "/dashboard/user/appointment",
+        name: 'my appointments',
+        path: '/dashboard/user/appointment',
         icon: AlarmClock,
       },
-      { name: "Settings", path: "/dashboard/user/settings", icon: Settings },
+      { name: 'Settings', path: '/dashboard/user/settings', icon: Settings },
     ],
     ADMIN: [
-      { name: "Dashboard", path: "/dashboard", icon: Home },
-      { name: "Doctors", path: "/dashboard/doctors", icon: Users },
-      { name: "Patients", path: "/dashboard/patients", icon: Users },
-      { name: "Appointments", path: "/dashboard/appointments", icon: Users },
-      { name: "Settings", path: "/dashboard/settings", icon: Settings },
+      { name: 'Dashboard', path: '/dashboard', icon: Home },
+      { name: 'Doctors', path: '/dashboard/doctors', icon: Users },
+      { name: 'Patients', path: '/dashboard/patients', icon: Users },
+      { name: 'Appointments', path: '/dashboard/appointments', icon: Users },
+      { name: 'Settings', path: '/dashboard/settings', icon: Settings },
     ],
     DOCTOR: [
-      { name: "Dashboard", path: "/dashboard", icon: Home },
+      { name: 'Dashboard', path: '/dashboard', icon: Home },
       {
-        name: "Appointments",
-        path: "/dashboard/doctor/appointments",
+        name: 'Appointments',
+        path: '/dashboard/doctor/appointments',
         icon: AlarmClock,
       },
-      { name: "Patients", path: "/dashboard/doctor/patients", icon: Users },
-      { name: "Tasks", path: "/dashboard/doctor/tasks", icon: Users },
-      { name: "Inbox", path: "/dashboard/doctor/inbox", icon: Mail },
-      { name: "Settings", path: "/dashboard/doctor/settings", icon: Settings },
+      { name: 'Patients', path: '/dashboard/doctor/patients', icon: Users },
+      { name: 'Tasks', path: '/dashboard/doctor/tasks', icon: Users },
+      { name: 'Inbox', path: '/dashboard/doctor/inbox', icon: Mail },
+      { name: 'Settings', path: '/dashboard/doctor/settings', icon: Settings },
     ],
   };
-  console.log(role);
+
   const sideBarLinks = roles[role] || [];
   return (
     <div className="hidden border-r bg-muted/40 md:block">
@@ -74,8 +66,8 @@ export default function Sidebar({ session }: { session: Session }) {
                   key={i}
                   href={link.path}
                   className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                    pathname === link.path ? "bg-muted text-primary" : ""
+                    'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+                    pathname === link.path ? 'bg-muted text-primary' : ''
                   )}
                 >
                   <Icon className="h-4 w-4" />

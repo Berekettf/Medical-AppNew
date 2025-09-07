@@ -1,36 +1,30 @@
-import React from "react";
-import Image from "next/image";
+import React from 'react';
+import Image from 'next/image';
 
 const brandsData = [
   {
-    imageSrc:
-      "https://cdn.tailgrids.com/2.2/assets/images/brands/graygrids.svg",
-    lightImageSrc:
-      "https://cdn.tailgrids.com/2.2/assets/images/brands/graygrids-white.svg",
-    altText: "graygrids",
-    link: "#",
+    imageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/graygrids.svg',
+    lightImageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/graygrids-white.svg',
+    altText: 'graygrids',
+    link: '#',
   },
   {
-    imageSrc:
-      "https://cdn.tailgrids.com/2.2/assets/images/brands/lineicons.svg",
-    lightImageSrc:
-      "https://cdn.tailgrids.com/2.2/assets/images/brands/lineIcons-white.svg",
-    altText: "lineicons",
-    link: "#",
+    imageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/lineicons.svg',
+    lightImageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/lineIcons-white.svg',
+    altText: 'lineicons',
+    link: '#',
   },
   {
-    imageSrc: "https://cdn.tailgrids.com/2.2/assets/images/brands/uideck.svg",
-    lightImageSrc:
-      "https://cdn.tailgrids.com/2.2/assets/images/brands/uideck-white.svg",
-    altText: "uideck",
-    link: "#",
+    imageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/uideck.svg',
+    lightImageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/uideck-white.svg',
+    altText: 'uideck',
+    link: '#',
   },
   {
-    imageSrc: "https://cdn.tailgrids.com/2.2/assets/images/brands/ayroui.svg",
-    lightImageSrc:
-      "https://cdn.tailgrids.com/2.2/assets/images/brands/ayroui-white.svg",
-    altText: "ayroui",
-    link: "#",
+    imageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/ayroui.svg',
+    lightImageSrc: 'https://cdn.tailgrids.com/2.2/assets/images/brands/ayroui-white.svg',
+    altText: 'ayroui',
+    link: '#',
   },
 ];
 
@@ -62,17 +56,9 @@ export default function Brands() {
   );
 }
 
-const SingleImage = ({
-  link,
-  imageSrc,
-  lightImageSrc,
-  altText,
-}: SingleImageProps) => {
+const SingleImage = ({ link, imageSrc, lightImageSrc, altText }: SingleImageProps) => {
   return (
-    <a
-      href={link}
-      className="mx-4 flex w-[150px] items-center justify-center py-5 2xl:w-[180px]"
-    >
+    <a href={link} className="mx-4 flex w-[150px] items-center justify-center py-5 2xl:w-[180px]">
       <Image
         src={imageSrc}
         alt={altText}

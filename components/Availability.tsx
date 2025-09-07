@@ -1,49 +1,44 @@
-"use client";
-import React from "react";
-import { Calendar } from "@/components/ui/calendar";
+'use client';
+import React from 'react';
+import { Calendar } from '@/components/ui/calendar';
 
 export default function Availability() {
   const [bookDate, setBookDate] = React.useState<Date | undefined>(new Date());
 
   // Extract the full GMT offset after "GMT"
-  const GMT = bookDate?.toString().split("GMT")[1]?.trim().split(" ")[0];
+  const GMT = bookDate?.toString().split('GMT')[1]?.trim().split(' ')[0];
 
   // Format the date and include the full GMT offset
-  const formattedDate = `${bookDate
-    ?.toString()
-    .split(" ")
-    .splice(0, 4)
-    .join(" ")} - GMT${GMT}`;
+  const formattedDate = `${bookDate?.toString().split(' ').splice(0, 4).join(' ')} - GMT${GMT}`;
 
-  console.log(formattedDate);
   const timeStamps = [
     {
-      time: "8:40",
-      period: "am",
+      time: '8:40',
+      period: 'am',
     },
     {
-      time: "9:30",
-      period: "am",
+      time: '9:30',
+      period: 'am',
     },
     {
-      time: "10:00",
-      period: "am",
+      time: '10:00',
+      period: 'am',
     },
     {
-      time: "1:30",
-      period: "pm",
+      time: '1:30',
+      period: 'pm',
     },
     {
-      time: "3:40",
-      period: "pm",
+      time: '3:40',
+      period: 'pm',
     },
     {
-      time: "4:30",
-      period: "pm",
+      time: '4:30',
+      period: 'pm',
     },
     {
-      time: "5:40",
-      period: "pm",
+      time: '5:40',
+      period: 'pm',
     },
   ];
 
@@ -69,10 +64,7 @@ export default function Availability() {
             <div className="py-3 grid grid-cols-3 gap-2">
               {timeStamps.splice(0, 5).map((item, i) => {
                 return (
-                  <button
-                    className="bg-blue-600 text-[0.7rem] text-white p-2 text-center"
-                    key={i}
-                  >
+                  <button className="bg-blue-600 text-[0.7rem] text-white p-2 text-center" key={i}>
                     {item.time}
                     {item.period}
                   </button>

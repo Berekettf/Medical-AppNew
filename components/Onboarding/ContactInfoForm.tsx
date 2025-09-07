@@ -1,12 +1,12 @@
-"use client";
-import { ContactFormProps } from "@/types/types";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { StepInputProps } from "./BiodataForm";
-import { updateProfile } from "@/actions/onboarding";
+'use client';
+import { ContactFormProps } from '@/types/types';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { StepInputProps } from './BiodataForm';
+import { updateProfile } from '@/actions/onboarding';
 
 export default function ContactInfoForm({
   userId,
@@ -19,7 +19,6 @@ export default function ContactInfoForm({
   const [dob, setDob] = useState<Date>();
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  console.log(dob);
   const {
     register,
     handleSubmit,
@@ -30,7 +29,6 @@ export default function ContactInfoForm({
   async function onSubmit(data: ContactFormProps) {
     setIsLoading(true);
     data.page = page;
-    console.log(data);
     //setIsLoading(true);
     try {
       const res = await updateProfile(formId, data);
@@ -39,9 +37,8 @@ export default function ContactInfoForm({
         router.push(`/onboarding/${userId}?page=${nextPage}`);
       }
     } catch (error) {
-      setIsLoading(false)
-      console.log(error);
-      throw new  Error("Error updating profile")
+      setIsLoading(false);
+      throw new Error('Error updating profile');
       setIsLoading(false);
     }
   }

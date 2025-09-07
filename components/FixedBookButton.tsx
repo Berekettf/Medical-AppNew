@@ -1,7 +1,7 @@
-"use client";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
-import React from "react";
+'use client';
+import { Button } from '@/components/ui/button';
+import { Plus } from 'lucide-react';
+import React from 'react';
 
 export default function FixedBookButton() {
   return (
@@ -12,10 +12,7 @@ export default function FixedBookButton() {
             <p className="text-xl font-bold">$52</p>
             <p className="font-semibold text-sm">Tue, Mar 12-8:00 AM GMT+3</p>
           </div>
-          <Button
-            variant="outline"
-            className="px-6 py-4 bg-blue-800 rounded-md hover:bg-red-800"
-          >
+          <Button variant="outline" className="px-6 py-4 bg-blue-800 rounded-md hover:bg-red-800">
             <Plus className="w-5 h-5 mr-1" />
             Book
           </Button>

@@ -1,16 +1,16 @@
-import { UserRole } from "@prisma/client";
+import { UserRole } from '@prisma/client';
 
 export type RegisterInputProps = {
-  fullName: string; 
-  email: string; 
-  password: string; 
+  fullName: string;
+  email: string;
+  password: string;
   phone: string;
   role: any;
 };
 
 export type LoginInputProps = {
-  email: string; 
-  password: string; 
+  email: string;
+  password: string;
 };
 
 export type ServicesProps = {
@@ -28,7 +28,6 @@ export type BiodataFormProps = {
   userId?: string;
   trackingNumber: string;
   page: string;
-  
 };
 export type ProfileFormProps = {
   profilePicture?: string;
@@ -44,10 +43,9 @@ export type ContactFormProps = {
   email: string;
   phone: string;
   country: string;
-  city:string;
+  city: string;
   state: string;
   page: string;
-  
 };
 
 export type EducationalFormProps = {
@@ -69,11 +67,10 @@ export type PracticeFormProps = {
   page: string;
 };
 
-export type AdditionalFormProps={
+export type AdditionalFormProps = {
   educationHistory: string;
   research: string;
   accomplishment: string;
   additionalDocs: string[];
   page: string;
-
-}
+};

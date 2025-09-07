@@ -6,9 +6,14 @@ type MultipleFileUploadsProps = {
   files: File[];
   setFiles: any;
   endPoint: string;
-}
+};
 
-export default function MultipleFileUploads ({ label, files, setFiles, endPoint }:MultipleFileUploadsProps) {
+export default function MultipleFileUploads({
+  label,
+  files,
+  setFiles,
+  endPoint,
+}: MultipleFileUploadsProps) {
   const [uploading, setUploading] = useState(false);
 
   // Handle file selection
@@ -30,41 +35,36 @@ export default function MultipleFileUploads ({ label, files, setFiles, endPoint 
       alert('Please select some files before uploading.');
       return;
     }
-  
+
     const formData = new FormData();
     files.forEach((file) => formData.append('files', file));
-  
+
     try {
       setUploading(true);
-  
+
       // Update your Axios URL to include the full path for troubleshooting
       const uploadUrl = `http://localhost:5000/api/${endPoint}`; // Replace with your actual server URL and endpoint
-      console.log(`Uploading to URL: ${uploadUrl}`);
-  
+
       const response = await axios.post(uploadUrl, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-  
-      console.log('Files successfully uploaded:', response.data);
+
       alert('Files successfully uploaded!');
     } catch (error: any) {
-      console.error('Error uploading files:', error);
       if (error.response) {
-        console.error('Server responded with status:', error.response.status);
-        console.error('Response data:', error.response.data);
       } else if (error.request) {
-        console.error('No response received:', error.request);
       } else {
-        console.error('Error message:', error.message);
       }
     } finally {
       setUploading(false);
     }
   };
-  
+
   return (
     <div className="max-w-lg mx-auto">
-      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{label}</label>
+      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+        {label}
+      </label>
       <input
         type="file"
         multiple
@@ -74,7 +74,10 @@ export default function MultipleFileUploads ({ label, files, setFiles, endPoint 
       {files.length > 0 && (
         <ul className="my-4">
           {files.map((file, index) => (
-            <li key={index} className="flex items-center justify-between p-2 border border-gray-300 rounded-md">
+            <li
+              key={index}
+              className="flex items-center justify-between p-2 border border-gray-300 rounded-md"
+            >
               <span className="text-sm">{file.name}</span>
               <button
                 type="button"
@@ -97,6 +100,4 @@ export default function MultipleFileUploads ({ label, files, setFiles, endPoint 
       </button>
     </div>
   );
-};
-
- 
+}

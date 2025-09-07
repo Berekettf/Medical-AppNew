@@ -1,12 +1,12 @@
-"use server";
+'use server';
 
-import { prismaClient } from "@/lib/db";
-import { RegisterInputProps } from "@/types/types";
+import { prismaClient } from '@/lib/db';
+import { RegisterInputProps } from '@/types/types';
 //import bcrypt from "bcryptjs";
 import bcryptjs from 'bcryptjs';
-import { Resend } from "resend";
+import { Resend } from 'resend';
 const cors = require('cors');
-import EmailTemplate from "@/components/emails/EmailTemplate";
+import EmailTemplate from '@/components/emails/EmailTemplate';
 
 // Function to get a user by their ID
 export async function getUserById(id: string) {
@@ -19,19 +19,17 @@ export async function getUserById(id: string) {
       });
       return user;
     } catch (error) {
-      console.error(error);
       return null;
     }
   } else {
-    return "User not found";
+    return 'User not found';
   }
 }
-
 
 // Function to create a new user
 export async function createUser(formData: RegisterInputProps) {
   const { fullName, email, role, phone, password } = formData;
-  const resend = new Resend("re_VYkNVb9Y_LK4ZWk9KcfZ9WAnbb19B7xqp");
+  const resend = new Resend('re_VYkNVb9Y_LK4ZWk9KcfZ9WAnbb19B7xqp');
 
   // Hash the password
   const hashedPassword = await bcryptjs.hash(password, 10);
@@ -59,21 +57,17 @@ export async function createUser(formData: RegisterInputProps) {
 
     const token = newUser.token;
     const userId = newUser.id;
-    const firstName = newUser.name.split(" ")[0];
-    const linkText = "Verify your Account ";
+    const firstName = newUser.name.split(' ')[0];
+    const linkText = 'Verify your Account ';
     const message =
-      "Thank you for registering with Gecko. To complete your registration and verify your email address, please enter the following 6-digit verification code on our website:";
+      'Thank you for registering with Gecko. To complete your registration and verify your email address, please enter the following 6-digit verification code on our website:';
 
     const sendMail = await resend.emails.send({
-      from: "beka app <onboarding@resend.dev>",
+      from: 'beka app <onboarding@resend.dev>',
       to: email,
-      subject: "Hello World",
+      subject: 'Hello World',
       react: EmailTemplate({ firstName, token, linkText, message }),
     });
-
-    console.log(token);
-    console.log(sendMail);
-    console.log(newUser);
 
     // Return the newly created user
     return {
@@ -82,16 +76,16 @@ export async function createUser(formData: RegisterInputProps) {
       status: 200,
     };
   } catch (error) {
-    console.error(error);
     return {
       data: null,
-      error: "Something went wrong",
+      error: 'Something went wrong',
       status: 500,
     };
   }
 }
 
-{/*export async function updateUser(id: string){
+{
+  /*export async function updateUser(id: string){
   if(id)
    
   try {
@@ -106,4 +100,5 @@ export async function createUser(formData: RegisterInputProps) {
   } catch (error) {
     console.log(error)
   }
-}*/}
+}*/
+}

@@ -1,17 +1,17 @@
-import React from "react";
-import Transitiontext from "./Transitiontext";
-import { Pill } from "lucide-react";
-import Image from "next/image";
-import { CommandMenu } from "../command-menu";
+import React from 'react';
+import Transitiontext from './Transitiontext';
+import { Pill } from 'lucide-react';
+import Image from 'next/image';
+import { CommandMenu } from '../command-menu';
 
 const Hero = () => {
   const TEXTS = [
-    "Message",
-    "Dental",
-    "Cosmetic",
-    "Speech Therapist",
-    "Occupational Therapist",
-    "Acupuncturist",
+    'Message',
+    'Dental',
+    'Cosmetic',
+    'Speech Therapist',
+    'Occupational Therapist',
+    'Acupuncturist',
   ];
   return (
     <div className="bg-blue-950 dark:bg-slate-950  ">
@@ -26,9 +26,8 @@ const Hero = () => {
                   <span className="text-white">Session Now</span>
                 </h1>
                 <p className="mb-8 max-w-[480px] text-base text-gray-100 dark:-6">
-                  Health shouldn&apos;t be a puzzle, we are cutting through the
-                  B.C to bring you simple, affordable, and transparent
-                  healthcare
+                  Health shouldn&apos;t be a puzzle, we are cutting through the B.C to bring you
+                  simple, affordable, and transparent healthcare
                 </p>
                 {/* search bar*/}
                 {/*<Search />*/}
@@ -60,15 +59,11 @@ const Hero = () => {
                 <div className="py-4 pt-8 flex gap-4">
                   <div className="flex flex-col items-center justify-center">
                     <span className="font-bold text-gray-50">600</span>
-                    <span className="text-sm text-gray-300">
-                      Active Specialist
-                    </span>
+                    <span className="text-sm text-gray-300">Active Specialist</span>
                   </div>
                   <div className="flex flex-col items-center justify-center">
                     <span className="font-bold text-gray-50">1800</span>
-                    <span className="text-sm text-gray-400">
-                      Active Patients
-                    </span>
+                    <span className="text-sm text-gray-400">Active Patients</span>
                   </div>
                 </div>
               </div>
@@ -135,13 +130,7 @@ const SingleImage = ({ href, imgSrc }: { href: string; imgSrc: string }) => {
   return (
     <>
       <a href={href} className="flex w-full items-center justify-center">
-        <Image
-          src={imgSrc}
-          alt="brand image"
-          width={500}
-          height={500}
-          className="h-10 w-full"
-        />
+        <Image src={imgSrc} alt="brand image" width={500} height={500} className="h-10 w-full" />
       </a>
     </>
   );

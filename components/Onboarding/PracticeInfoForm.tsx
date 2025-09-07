@@ -1,15 +1,15 @@
-"use client";
-import { PracticeFormProps, type BiodataFormProps } from "@/types/types";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import StringInputForm from "../formInput/StringInputForm";
-import SelectInput from "../formInput/SelectInput";
-import { StepInputProps } from "./BiodataForm";
-import { prismaClient } from "@/lib/db";
-import { updateProfile } from "@/actions/onboarding";
+'use client';
+import { PracticeFormProps, type BiodataFormProps } from '@/types/types';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import StringInputForm from '../formInput/StringInputForm';
+import SelectInput from '../formInput/SelectInput';
+import { StepInputProps } from './BiodataForm';
+import { prismaClient } from '@/lib/db';
+import { updateProfile } from '@/actions/onboarding';
 
 export default function BiodataForm({
   page,
@@ -17,11 +17,11 @@ export default function BiodataForm({
   description,
   formId,
   nextPage,
-  userId
+  userId,
 }: StepInputProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [services, setServices] = useState<string[]>([]);
-  const [selectedOption, setSelectedOption] = useState("");
+  const [selectedOption, setSelectedOption] = useState('');
   const router = useRouter();
   const {
     register,
@@ -31,37 +31,34 @@ export default function BiodataForm({
   } = useForm<PracticeFormProps>();
   const crearOptions = [
     {
-      label: "Yes",
-      value: "yes",
+      label: 'Yes',
+      value: 'yes',
     },
     {
-      label: "No",
-      value: "no",
+      label: 'No',
+      value: 'no',
     },
   ];
 
   async function onSubmit(data: PracticeFormProps) {
-    setIsLoading(true)
+    setIsLoading(true);
     data.page = page;
-    data.serviceOfferd= services;
+    data.serviceOfferd = services;
     data.insuranceAccepted = selectedOption;
-    data.hospitalHoursOfOpration= Number(data.hospitalHoursOfOpration)
-    console.log(data);
+    data.hospitalHoursOfOpration = Number(data.hospitalHoursOfOpration);
+
     //setIsLoading(true);
 
     try {
-      const res = await updateProfile(formId, data)
-      if(res?.status===201){
-        setIsLoading(false)
-        router.push(`/onboarding/${userId}?page=${nextPage}`)
-        
-      }else{
-        throw new Error("Profile update failed!");
+      const res = await updateProfile(formId, data);
+      if (res?.status === 201) {
+        setIsLoading(false);
+        router.push(`/onboarding/${userId}?page=${nextPage}`);
+      } else {
+        throw new Error('Profile update failed!');
       }
     } catch (error) {
-      setIsLoading(false)
-      console.error("Profile update error:", error);
-      
+      setIsLoading(false);
     }
   }
   return (
@@ -108,7 +105,7 @@ export default function BiodataForm({
             placeholder="Hospital Email"
             className="col-span-full sm:col-span-1"
           />
-          
+
           <TextInput
             label="Hospital Hours Of Opration"
             register={register}

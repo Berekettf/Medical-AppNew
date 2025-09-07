@@ -1,33 +1,28 @@
-import { createAvailability } from "@/actions/onboarding";
-import { Button } from "@/components/ui/button";
-import { DoctorProfile } from "@prisma/client";
-import { Loader, Plus, X } from "lucide-react";
-import React, { useState } from "react";
-import toast from "react-hot-toast";
+import { createAvailability } from '@/actions/onboarding';
+import { Button } from '@/components/ui/button';
+import { DoctorProfile } from '@prisma/client';
+import { Loader, Plus, X } from 'lucide-react';
+import React, { useState } from 'react';
+import toast from 'react-hot-toast';
 
-export default function Monday({profile}:{profile:DoctorProfile| undefined | null}) {
+export default function Monday({ profile }: { profile: DoctorProfile | undefined | null }) {
   const [loading, setLoading] = useState(false);
 
   const timeArray = [
-    "7:00 Am",
-    "8:00 Am",
-    "9:00 Am",
-    "10:00 Am",
-    "11:00 Am",
-    "12:00 Am",
-    "1:00 pm",
-    "2:00 pm",
-    "3:00 pm",
-    "4:00 Am",
-    "5:00 pm",
-    "6:00 pm",
+    '7:00 Am',
+    '8:00 Am',
+    '9:00 Am',
+    '10:00 Am',
+    '11:00 Am',
+    '12:00 Am',
+    '1:00 pm',
+    '2:00 pm',
+    '3:00 pm',
+    '4:00 Am',
+    '5:00 pm',
+    '6:00 pm',
   ];
-  const [selectedTimes, setSelectedTimes] = useState([
-    "7:00 Am",
-    "8:00 Am",
-    "9:00 Am",
-    "10:00 Am",
-  ]);
+  const [selectedTimes, setSelectedTimes] = useState(['7:00 Am', '8:00 Am', '9:00 Am', '10:00 Am']);
 
   //console.log(selectedTimes);
   function handleAddTime(time: string) {
@@ -38,36 +33,32 @@ export default function Monday({profile}:{profile:DoctorProfile| undefined | nul
     }
   }
   function handleRemoveTime(time: string) {
-    setSelectedTimes((prevTimes) => prevTimes.filter((t) => t!== time));
+    setSelectedTimes((prevTimes) => prevTimes.filter((t) => t !== time));
   }
   function handleAddAll() {
     setSelectedTimes([...timeArray]);
   }
-function clearAll(){
-  setSelectedTimes([])
-}
-async function handleSubmit(){
-  setLoading(true)
-  try {
-    if(profile?.id){
-      const data = {
-        monday: selectedTimes,
-        doctorProfileId: profile?.id
-      }
-      await createAvailability(data)
-      setLoading(false)
-      console.log(data)
-      // onsubmitDate(selectedTimes)
-    }else{
-      console.log("id not found")
-    }
-    
-  } catch (error) {
-    setLoading(false)
-    console.log(error)
+  function clearAll() {
+    setSelectedTimes([]);
   }
-  
-}
+  async function handleSubmit() {
+    setLoading(true);
+    try {
+      if (profile?.id) {
+        const data = {
+          monday: selectedTimes,
+          doctorProfileId: profile?.id,
+        };
+        await createAvailability(data);
+        setLoading(false);
+
+        // onsubmitDate(selectedTimes)
+      } else {
+      }
+    } catch (error) {
+      setLoading(false);
+    }
+  }
   {
     /*async function onsubmitDate(date: string[]){
       setLoading(true)
@@ -89,9 +80,7 @@ async function handleSubmit(){
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 border border-gray-100 shadow rounded-md dark:border-gray-600">
       <div className="p-4">
-        <h2 className="font-semibold">
-          Select the time you are available this day
-        </h2>
+        <h2 className="font-semibold">Select the time you are available this day</h2>
         <div className="py-6 gap-3 grid grid-cols-3 ">
           <button
             onClick={handleAddAll}
@@ -118,7 +107,7 @@ async function handleSubmit(){
           {selectedTimes.map((time, index) => (
             <button
               key={index}
-              onClick={()=>handleRemoveTime(time)}
+              onClick={() => handleRemoveTime(time)}
               className=" flex items-center p-2 bg-blue-50 border border-gray-100 text-sm rounded-sm justify-center gap-1 "
             >
               <span>{time}</span>
@@ -128,12 +117,14 @@ async function handleSubmit(){
         </div>
         {selectedTimes.length > 0 && (
           <div className="border-t border-gray-200 pt-4 flex justify-between">
-            {loading ? (<Button disabled>
-              <Loader className="animate-spin w-4 h-4"/>
-              Saving Please Wait...
-            </Button>
-          ) : (
-            <Button onClick={handleSubmit}>Save Settings</Button>)}
+            {loading ? (
+              <Button disabled>
+                <Loader className="animate-spin w-4 h-4" />
+                Saving Please Wait...
+              </Button>
+            ) : (
+              <Button onClick={handleSubmit}>Save Settings</Button>
+            )}
             <button
               onClick={clearAll}
               className=" gap-1 flex items-center p-2 border border-red-500 text-sm rounded-sm justify-center"

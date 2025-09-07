@@ -1,13 +1,12 @@
-"use client";
+'use client';
 
-
-import { CommandMenu } from "@/components/command-menu";
-import { MainNav } from "@/components/main-nav";
-import { MobileNav } from "@/components/mobile-nav";
-import ModeToggle from "@/components/ModeToggle";
-import { Button } from "@/components/ui/button";
-import { LogIn } from "lucide-react";
-import { Session } from "next-auth";
+import { CommandMenu } from '@/components/command-menu';
+import { MainNav } from '@/components/main-nav';
+import { MobileNav } from '@/components/mobile-nav';
+import ModeToggle from '@/components/ModeToggle';
+import { Button } from '@/components/ui/button';
+import { LogIn } from 'lucide-react';
+import { Session } from 'next-auth';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,18 +14,18 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { useRouter } from "next/navigation";
-import { signOut } from "next-auth/react";
-import Link from "next/link";
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { useRouter } from 'next/navigation';
+import { signOut } from 'next-auth/react';
+import Link from 'next/link';
 
 export function SiteHeader({ session }: { session: Session | null }) {
   const user = session?.user;
   const router = useRouter();
   async function handleLogout() {
     await signOut();
-    router.push("/login");
+    router.push('/login');
   }
   return (
     <header className="sticky top-0 z-50 w-full border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -48,19 +47,14 @@ export function SiteHeader({ session }: { session: Session | null }) {
                 <DropdownMenuTrigger asChild>
                   <Avatar>
                     {user.image ? (
-                      <AvatarImage
-                        src="https://github.com/shadcn.png"
-                        alt="@shadcn"
-                      />
+                      <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
                     ) : (
                       <AvatarFallback>CN</AvatarFallback>
                     )}
                   </Avatar>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuLabel className="text-center">
-                    {user.name}
-                  </DropdownMenuLabel>
+                  <DropdownMenuLabel className="text-center">{user.name}</DropdownMenuLabel>
                   <DropdownMenuLabel className="text center text-sm font-light text-slate-500">
                     {user.email}
                   </DropdownMenuLabel>
@@ -70,13 +64,11 @@ export function SiteHeader({ session }: { session: Session | null }) {
                   </DropdownMenuItem>
 
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => handleLogout()}>
-                    Logout
-                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleLogout()}>Logout</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              ""
+              ''
             )}
             <ModeToggle />
           </nav>

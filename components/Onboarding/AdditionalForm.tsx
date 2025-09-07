@@ -1,21 +1,14 @@
-"use client";
-import { AdditionalFormProps } from "@/types/types";
-import { useForm } from "react-hook-form";
-import SubmitButton from "../formInput/SubmitButton";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { TextAreaInput } from "../formInput/TextAreaInput";
-import { StepInputProps } from "./BiodataForm";
-import { updateProfile } from "@/actions/onboarding";
+'use client';
+import { AdditionalFormProps } from '@/types/types';
+import { useForm } from 'react-hook-form';
+import SubmitButton from '../formInput/SubmitButton';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { TextAreaInput } from '../formInput/TextAreaInput';
+import { StepInputProps } from './BiodataForm';
+import { updateProfile } from '@/actions/onboarding';
 
-
-
-export default function AdditionalForm({
-  page,
-  title,
-  description,
-  formId,
-}: StepInputProps) {
+export default function AdditionalForm({ page, title, description, formId }: StepInputProps) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const {
@@ -26,20 +19,17 @@ export default function AdditionalForm({
 
   async function onSubmit(data: AdditionalFormProps) {
     data.page = page;
-    console.log(data);
     setIsLoading(true);
     try {
-      const res = await  updateProfile(formId, data)
+      const res = await updateProfile(formId, data);
       if (res?.status === 201) {
         setIsLoading(false);
-        router.push("/dashboard")
+        router.push('/dashboard');
       } else {
         setIsLoading(false);
-        throw new Error("Profile update failed!");
+        throw new Error('Profile update failed!');
       }
-    } catch (error) {
-      console.error(error);
-    }
+    } catch (error) {}
   }
   return (
     <div className="w-full">
@@ -73,7 +63,7 @@ export default function AdditionalForm({
             errors={errors}
             placeholder="Enter your accomplishment or awards "
           />
-          
+
           {/*<MultipleFileUploads
             label="Attach Additional Documents"
             files={additionalDocs}

@@ -1,7 +1,7 @@
-import React from "react";
-import Link from "next/link";
+import React from 'react';
+import Link from 'next/link';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -9,9 +9,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
 
 export default function GeneralSettings() {
   return (
@@ -19,9 +19,7 @@ export default function GeneralSettings() {
       <Card className="w-full" x-chunk="dashboard-04-chunk-1">
         <CardHeader>
           <CardTitle>Store Name</CardTitle>
-          <CardDescription>
-            Used to identify your store in the marketplace.
-          </CardDescription>
+          <CardDescription>Used to identify your store in the marketplace.</CardDescription>
         </CardHeader>
         <CardContent>
           <form>
@@ -36,8 +34,7 @@ export default function GeneralSettings() {
         <CardHeader>
           <CardTitle>Plugins Directory</CardTitle>
           <CardDescription>
-            The directory within your project, in which your plugins are
-            located.
+            The directory within your project, in which your plugins are located.
           </CardDescription>
         </CardHeader>
         <CardContent>

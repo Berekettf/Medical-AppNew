@@ -1,7 +1,5 @@
-import React from 'react'
+import React from 'react';
 
 export default function PatientDashboard() {
-  return (
-    <div>PatientDashboard</div>
-  )
+  return <div>PatientDashboard</div>;
 }

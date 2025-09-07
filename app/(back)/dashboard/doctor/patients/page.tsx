@@ -1,7 +1,5 @@
-import React from 'react'
+import React from 'react';
 
 export default function page() {
-  return (
-    <div>Patient</div>
-  )
+  return <div>Patient</div>;
 }

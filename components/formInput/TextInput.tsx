@@ -1,8 +1,8 @@
-import React from "react";
-import { Label } from "../ui/label";
-import { Input } from "../ui/input";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
+import React from 'react';
+import { Label } from '../ui/label';
+import { Input } from '../ui/input';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 type TextInputProps = {
   label: string;
@@ -23,19 +23,16 @@ export default function TextInput({
   errors,
   page,
   placeholder,
-  className="col-span-full",
-  type = "text", // Default type to "text" if not provided
+  className = 'col-span-full',
+  type = 'text', // Default type to "text" if not provided
   isRequired = true, // Default required to true if not provided
 }: TextInputProps) {
   return (
-    <div className={cn("grid gap-2" ,className)}>
-      {type === "password" && page === "login" ? (
+    <div className={cn('grid gap-2', className)}>
+      {type === 'password' && page === 'login' ? (
         <div className="flex items-center">
           <Label htmlFor={`$name`}>{label}</Label>
-          <Link
-            href="/forgot-password"
-            className="ml-auto inline-block text-sm underline"
-          >
+          <Link href="/forgot-password" className="ml-auto inline-block text-sm underline">
             Forgot your password?
           </Link>
         </div>

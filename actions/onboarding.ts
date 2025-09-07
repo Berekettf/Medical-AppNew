@@ -1,18 +1,9 @@
-"use server";
-import { prismaClient } from "@/lib/db";
+'use server';
+import { prismaClient } from '@/lib/db';
 
 // Function to create a new user
 export async function createDoctorProfile(formData: any) {
-  const {
-    dob,
-    firstName,
-    gender,
-    lastName,
-    middleName,
-    page,
-    trackingNumber,
-    userId,
-  } = formData;
+  const { dob, firstName, gender, lastName, middleName, page, trackingNumber, userId } = formData;
 
   try {
     const newProfile = await prismaClient.doctorProfile.create({
@@ -28,17 +19,15 @@ export async function createDoctorProfile(formData: any) {
       },
     });
 
-    console.log(newProfile);
     return {
       data: newProfile,
       error: null,
       status: 201,
     };
   } catch (error) {
-    console.error(error);
     return {
       data: null,
-      error: "Something went wrong",
+      error: 'Something went wrong',
       status: 500,
     };
   }
@@ -46,16 +35,12 @@ export async function createDoctorProfile(formData: any) {
 
 export async function updateProfile(id: string | undefined, data: any) {
   if (!id) {
-    console.error("ID is required for updating the profile");
     return {
       data: null,
-      error: "ID is required for updating the profile",
+      error: 'ID is required for updating the profile',
       status: 400,
     };
   }
-
-  console.log("ID received for update:", id);
-  console.log("Data received for profile update:", data);
 
   try {
     // Attempt to update the profile
@@ -64,39 +49,28 @@ export async function updateProfile(id: string | undefined, data: any) {
       data,
     });
 
-    console.log("Profile update successful:", profileUpdate);
-
     return {
       data: profileUpdate,
       error: null,
       status: 201,
     };
   } catch (error: any) {
-    console.error("Prisma update error:", error);
-
     // Return specific Prisma error if available
     return {
       data: null,
-      error: error.message || "Something went wrong during profile update",
+      error: error.message || 'Something went wrong during profile update',
       status: 500,
     };
   }
 }
-export async function updateAvailabilityById(
-  id: string | undefined,
-  data: any
-) {
+export async function updateAvailabilityById(id: string | undefined, data: any) {
   if (!id) {
-    console.error("ID is required for updating the profile");
     return {
       data: null,
-      error: "ID is required for updating the profile",
+      error: 'ID is required for updating the profile',
       status: 400,
     };
   }
-
-  console.log("ID received for update:", id);
-  console.log("Data received for profile update:", data);
 
   try {
     // Attempt to update the profile
@@ -105,20 +79,16 @@ export async function updateAvailabilityById(
       data,
     });
 
-    console.log("Profile update successful:", profileUpdate);
-
     return {
       data: profileUpdate,
       error: null,
       status: 201,
     };
   } catch (error: any) {
-    console.error("Prisma update error:", error);
-
     // Return specific Prisma error if available
     return {
       data: null,
-      error: error.message || "Something went wrong during profile update",
+      error: error.message || 'Something went wrong during profile update',
       status: 500,
     };
   }
@@ -134,20 +104,16 @@ export async function getDoctorProfileById(userId: string | undefined) {
       },
     });
 
-    console.log(profile);
-
     return {
       data: profile,
       error: null,
       status: 200,
     };
   } catch (error: any) {
-    console.error("Prisma update error:", error);
-
     // Return specific Prisma error if available
     return {
       data: null,
-      error: error.message || "Something went wrong during fetching profile",
+      error: error.message || 'Something went wrong during fetching profile',
       status: 500,
     };
   }
@@ -159,15 +125,13 @@ export async function createAvailability(data: any) {
       data,
     });
 
-    console.log(newAvail);
     return {
       data: newAvail,
     };
   } catch (error) {
-    console.error(error);
     return {
       data: null,
-      error: "Something went wrong",
+      error: 'Something went wrong',
       status: 500,
     };
   }

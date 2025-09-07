@@ -1,17 +1,17 @@
-"use client";
-import { ProfileFormProps, type BiodataFormProps } from "@/types/types";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState } from "react";
-import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
-import { DatePickerInput } from "../formInput/DatePickerInput";
-import { TextAreaInput } from "../formInput/TextAreaInput";
-import ImageInput from "../formInput/ImageInput";
-import { StepInputProps } from "./BiodataForm";
-import { useOnBoardingContext } from "@/context/context";
-import { updateProfile } from "@/actions/onboarding";
+'use client';
+import { ProfileFormProps, type BiodataFormProps } from '@/types/types';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import { DatePickerInput } from '../formInput/DatePickerInput';
+import { TextAreaInput } from '../formInput/TextAreaInput';
+import ImageInput from '../formInput/ImageInput';
+import { StepInputProps } from './BiodataForm';
+import { useOnBoardingContext } from '@/context/context';
+import { updateProfile } from '@/actions/onboarding';
 
 export default function ProfileInfoForm({
   nextPage,
@@ -24,16 +24,10 @@ export default function ProfileInfoForm({
   const [dob, setDob] = useState<Date | undefined>(undefined);
   const [expiry, setExpiry] = useState<Date | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(false);
-  const [profileImage, setProfileImage] = useState(
-    "https://via.placeholder.com/150"
-  );
+  const [profileImage, setProfileImage] = useState('https://via.placeholder.com/150');
   const router = useRouter();
-  const {
-    truckingNumber,
-    setTruckingNumber,
-    doctorProfileId,
-    setDoctorProfileId,
-  } = useOnBoardingContext();
+  const { truckingNumber, setTruckingNumber, doctorProfileId, setDoctorProfileId } =
+    useOnBoardingContext();
 
   const {
     register,
@@ -46,7 +40,7 @@ export default function ProfileInfoForm({
     setIsLoading(true);
 
     if (!expiry) {
-      toast.error("Please select your License Expiry");
+      toast.error('Please select your License Expiry');
       setIsLoading(false);
       return;
     }
@@ -62,10 +56,9 @@ export default function ProfileInfoForm({
         reset();
         router.push(`/onboarding/${userId}?page=${nextPage}`);
       } else {
-        throw new Error("Something went wrong");
+        throw new Error('Something went wrong');
       }
     } catch (error) {
-      console.error("Profile update error:", error);
     } finally {
       setIsLoading(false);
     }

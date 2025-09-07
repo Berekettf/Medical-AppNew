@@ -1,11 +1,11 @@
-"use client";
-import { BaggageClaim } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
-import Carousel from "react-multi-carousel";
-import "react-multi-carousel/lib/styles.css";
-import DoctorCard from "./DoctorCard";
+'use client';
+import { BaggageClaim } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
+import Carousel from 'react-multi-carousel';
+import 'react-multi-carousel/lib/styles.css';
+import DoctorCard from './DoctorCard';
 export default function DoctorsListCarousel({
   doctors,
   isinPerson,
@@ -44,7 +44,7 @@ export default function DoctorsListCarousel({
       customTransition="all .5"
       transitionDuration={1000}
       containerClass="carousel-container"
-      removeArrowOnDeviceType={["tablet", "mobile"]}
+      removeArrowOnDeviceType={['tablet', 'mobile']}
       // deviceType={}
       dotListClass="custom-dot-list-style"
       itemClass="px-4"

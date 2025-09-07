@@ -1,39 +1,27 @@
-"use client";
-import { type BiodataFormProps } from "@/types/types";
-import Link from "next/link";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState } from "react";
-import { createUser } from "@/actions/users";
-import { UserRole } from "@prisma/client";
-import toast from "react-hot-toast";
-import { Button } from "../ui/button";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { DatePickerInput } from "../formInput/DatePickerInput";
-import { TextAreaInput } from "../formInput/TextAreaInput";
-import RadioInput from "../formInput/RadioInput";
-import ImageInput from "../formInput/ImageInput";
-import { Checkbox } from "../ui/checkbox";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select";
-import { Label } from "../ui/label";
-import { Minus, Plus } from "lucide-react";
-import { StepInputProps } from "./BiodataForm";
+'use client';
+import { type BiodataFormProps } from '@/types/types';
+import Link from 'next/link';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState } from 'react';
+import { createUser } from '@/actions/users';
+import { UserRole } from '@prisma/client';
+import toast from 'react-hot-toast';
+import { Button } from '../ui/button';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { DatePickerInput } from '../formInput/DatePickerInput';
+import { TextAreaInput } from '../formInput/TextAreaInput';
+import RadioInput from '../formInput/RadioInput';
+import ImageInput from '../formInput/ImageInput';
+import { Checkbox } from '../ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { Label } from '../ui/label';
+import { Minus, Plus } from 'lucide-react';
+import { StepInputProps } from './BiodataForm';
 
-
-
-export default function AvailabilityForm({
-  page,
-  title,
-  description,
-}: StepInputProps) {
+export default function AvailabilityForm({ page, title, description }: StepInputProps) {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const {
@@ -44,13 +32,12 @@ export default function AvailabilityForm({
   } = useForm<BiodataFormProps>();
   const AvailabilityOptions = [
     {
-      label:
-        "Weekly (You are available one or more during the week, every week)",
-      value: "weekly",
+      label: 'Weekly (You are available one or more during the week, every week)',
+      value: 'weekly',
     },
     {
-      label: "Specific Date (you are only available for specific data)",
-      value: "spacificDate",
+      label: 'Specific Date (you are only available for specific data)',
+      value: 'spacificDate',
     },
   ];
 
@@ -58,7 +45,7 @@ export default function AvailabilityForm({
 
   async function onSubmit(data: BiodataFormProps) {
     data.page = page;
-    console.log(data);
+
     //setIsLoading(true);
   }
   return (
@@ -108,7 +95,7 @@ export default function AvailabilityForm({
                     </SelectTrigger>
                     <SelectContent>
                       {[...Array(12)].map((_, index) => {
-                        const hour = (index + 1).toString().padStart(2, "0"); // Formats hours as 01, 02, ... 12
+                        const hour = (index + 1).toString().padStart(2, '0'); // Formats hours as 01, 02, ... 12
                         return (
                           <SelectItem key={hour} value={hour}>
                             {hour}
@@ -123,7 +110,7 @@ export default function AvailabilityForm({
                     </SelectTrigger>
                     <SelectContent>
                       {[...Array(60)].map((_, index) => {
-                        const minute = index.toString().padStart(2, "0"); // Formats minutes as 00, 01, 02, ... 59
+                        const minute = index.toString().padStart(2, '0'); // Formats minutes as 00, 01, 02, ... 59
                         return (
                           <SelectItem key={minute} value={minute}>
                             {minute}
@@ -137,12 +124,12 @@ export default function AvailabilityForm({
                       <SelectValue placeholder="am" />
                     </SelectTrigger>
                     <SelectContent>
-                    <SelectItem value="1">am</SelectItem>
-                    <SelectItem value="2">pm</SelectItem>
+                      <SelectItem value="1">am</SelectItem>
+                      <SelectItem value="2">pm</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-                <Minus className="w-4 flex-shirnk-0"/>
+                <Minus className="w-4 flex-shirnk-0" />
                 <div className="grid grid-cols-3 gap-2">
                   <Select>
                     <SelectTrigger id="hr">
@@ -150,7 +137,7 @@ export default function AvailabilityForm({
                     </SelectTrigger>
                     <SelectContent>
                       {[...Array(12)].map((_, index) => {
-                        const hour = (index + 1).toString().padStart(2, "0"); // Formats hours as 01, 02, ... 12
+                        const hour = (index + 1).toString().padStart(2, '0'); // Formats hours as 01, 02, ... 12
                         return (
                           <SelectItem key={hour} value={hour}>
                             {hour}
@@ -165,7 +152,7 @@ export default function AvailabilityForm({
                     </SelectTrigger>
                     <SelectContent>
                       {[...Array(60)].map((_, index) => {
-                        const minute = index.toString().padStart(2, "0"); // Formats minutes as 00, 01, 02, ... 59
+                        const minute = index.toString().padStart(2, '0'); // Formats minutes as 00, 01, 02, ... 59
                         return (
                           <SelectItem key={minute} value={minute}>
                             {minute}
@@ -179,15 +166,15 @@ export default function AvailabilityForm({
                       <SelectValue placeholder="am" />
                     </SelectTrigger>
                     <SelectContent>
-                    <SelectItem value="1">am</SelectItem>
-                    <SelectItem value="2">pm</SelectItem>
+                      <SelectItem value="1">am</SelectItem>
+                      <SelectItem value="2">pm</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="">
                 <Button variant="ghost">
-                  <Plus className="h-4 w-4 flex-shrink-0"/>
+                  <Plus className="h-4 w-4 flex-shrink-0" />
                   Add Window
                 </Button>
               </div>

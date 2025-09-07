@@ -1,5 +1,5 @@
-import React from "react";
-import TabbedItems from "./TabbedItems";
+import React from 'react';
+import TabbedItems from './TabbedItems';
 
 const TabbedService = () => {
   return (
@@ -12,8 +12,8 @@ const TabbedService = () => {
                 Browse Your Doctors BY.
               </h2>
               <p className="text-base text-body-color dark:text-dark-6 leading-7 [&:not(:first-child)]:mt-6">
-                Choose from thousands of providers at every day affordable
-                prices. Book online today.
+                Choose from thousands of providers at every day affordable prices. Book online
+                today.
               </p>
             </div>
           </div>

@@ -1,19 +1,12 @@
-import { Button } from "@/components/ui/button";
-import { DoctorProfile } from "@prisma/client";
-import { Loader, Plus, X } from "lucide-react";
-import React, { useState } from "react";
-import toast from "react-hot-toast";
+import { Button } from '@/components/ui/button';
+import { DoctorProfile } from '@prisma/client';
+import { Loader, Plus, X } from 'lucide-react';
+import React, { useState } from 'react';
+import toast from 'react-hot-toast';
 
-export default function Thersday({
-  profile,
-}: {
-  profile: DoctorProfile | undefined | null;
-}) {
-  const [selectedTime, setSelectedTime] = useState(["2:00 am",
-    "3:00 am"]);
+export default function Thersday({ profile }: { profile: DoctorProfile | undefined | null }) {
+  const [selectedTime, setSelectedTime] = useState(['2:00 am', '3:00 am']);
   const [loading, setLoading] = useState(false);
-
-  console.log(profile);
 
   function addAllTimes() {
     setSelectedTime([...timeArray]);
@@ -22,7 +15,7 @@ export default function Thersday({
     if (!selectedTime.includes(time)) {
       setSelectedTime((prevTimes) => [time, ...prevTimes]);
     } else {
-      toast.error(`${time}` + "is already selected");
+      toast.error(`${time}` + 'is already selected');
     }
   }
   function removeTime(time: string) {
@@ -45,31 +38,28 @@ export default function Thersday({
         //...
       }
     } catch (error) {
-      toast.error("Failed to submit availability");
+      toast.error('Failed to submit availability');
     } finally {
       setLoading(false);
     }
   }
 
   const timeArray = [
-    "2:00 am",
-    "3:00 am",
-    "4:00 am",
-    "5:00 am",
-    "6:00 am",
-    "7:00 am",
-    "8:00 am",
-    "3:00 pm",
-    "4:00 pm",
+    '2:00 am',
+    '3:00 am',
+    '4:00 am',
+    '5:00 am',
+    '6:00 am',
+    '7:00 am',
+    '8:00 am',
+    '3:00 pm',
+    '4:00 pm',
   ];
-  
-  
+
   return (
     <div className="grid grid-cols-2 text-sm border border-gray-200 ">
       <div className="p-6 border-r border-gray-200 pr-4">
-        <h1 className="px-2">
-          Select the time you are availability at Thersday
-        </h1>
+        <h1 className="px-2">Select the time you are availability at Thersday</h1>
         <div className="grid grid-cols-3  text-sm py-4 gap-3">
           <button
             onClick={addAllTimes}
@@ -128,7 +118,6 @@ export default function Thersday({
                 <span> Clear All</span>
                 <X className="w-4 h-4 text-red-400" />
               </button>
-              
             </div>
           </div>
         )}

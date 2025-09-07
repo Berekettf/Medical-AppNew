@@ -1,17 +1,17 @@
-"use client";
-import { LoginInputProps } from "@/types/types";
-import Link from "next/link";
-import { signIn } from "next-auth/react";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState, useEffect } from "react";
-import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
-import { Alert, Label } from "flowbite-react";
-import { HiInformationCircle } from "react-icons/hi";
-import { Button } from "../ui/button";
-import Image from "next/image";
+'use client';
+import { LoginInputProps } from '@/types/types';
+import Link from 'next/link';
+import { signIn } from 'next-auth/react';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import { Alert, Label } from 'flowbite-react';
+import { HiInformationCircle } from 'react-icons/hi';
+import { Button } from '../ui/button';
+import Image from 'next/image';
 
 export default function LoginWithBg() {
   const router = useRouter();
@@ -27,28 +27,25 @@ export default function LoginWithBg() {
   async function onSubmit(data: LoginInputProps) {
     try {
       setIsLoading(true);
-      console.log("Attempting to sign in with credentials:", data);
-      const loginData = await signIn("credentials", {
+      const loginData = await signIn('credentials', {
         ...data,
         redirect: false,
       });
-      console.log("SignIn response:", loginData);
       if (loginData?.error) {
         setIsLoading(false);
-        toast.error("Sign-in error: Check your credentials");
+        toast.error('Sign-in error: Check your credentials');
         setShowNotification(true);
       } else {
         // Sign-in was successful
         setShowNotification(false);
         reset();
         setIsLoading(false);
-        toast.success("Login Successful");
-        router.push("/dashboard");
+        toast.success('Login Successful');
+        router.push('/dashboard');
       }
     } catch (error) {
       setIsLoading(false);
-      console.error("Network Error:", error);
-      toast.error("It seems something is wrong with your network");
+      toast.error('It seems something is wrong with your network');
     }
   }
 
@@ -68,8 +65,7 @@ export default function LoginWithBg() {
           <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)}>
             {showNotification && (
               <Alert color="failure" icon={HiInformationCircle}>
-                <span className="font-medium">Sign-in error!</span> Please check
-                your credentials
+                <span className="font-medium">Sign-in error!</span> Please check your credentials
               </Alert>
             )}
 
@@ -104,7 +100,7 @@ export default function LoginWithBg() {
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
-            Don&apos;t have an account?{" "}
+            Don&apos;t have an account?{' '}
             <Link href="/register" className="underline">
               Sign up
             </Link>

@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import React, { useState } from 'react';
+import { X } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type StringInputProps = {
   label: string;
@@ -15,16 +15,16 @@ export default function StringInputForm({
   items = [], // Ensure a default empty array
   setItems,
   itemTitle,
-  className = "col-span-full",
+  className = 'col-span-full',
 }: StringInputProps) {
-  const [newItem, setNewItem] = useState<string>(""); // State to track the new item input
+  const [newItem, setNewItem] = useState<string>(''); // State to track the new item input
   const [showInput, setShowInput] = useState<boolean>(false); // Toggle input field visibility
 
   // Function to add new item to the list
   const handleAddItem = () => {
     if (newItem.trim()) {
       setItems([...items, newItem]);
-      setNewItem(""); // Clear the input field
+      setNewItem(''); // Clear the input field
     }
     setShowInput(false); // Hide the input field
   };
@@ -41,7 +41,7 @@ export default function StringInputForm({
   };
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn('grid gap-2', className)}>
       <h2>{label}</h2>
       <ul className="flex flex-wrap gap-2">
         {Array.isArray(items) ? (

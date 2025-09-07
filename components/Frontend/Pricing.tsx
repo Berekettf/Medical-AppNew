@@ -1,55 +1,50 @@
-import { Check, HelpCircle } from "lucide-react";
-import React from "react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import Link from "next/link";
+import { Check, HelpCircle } from 'lucide-react';
+import React from 'react';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import Link from 'next/link';
 
 export default function Pricing() {
   const plans = [
     {
-      name: "Free Forever",
-      desc: "Ideal for individual practioners starting out.",
+      name: 'Free Forever',
+      desc: 'Ideal for individual practioners starting out.',
       price: 0,
       fee: 5,
       isMostPop: false,
       features: [
-        "Manage up to 50 appointments per Month",
-        "Basic patient recored managment",
-        "Email notification for appointment",
+        'Manage up to 50 appointments per Month',
+        'Basic patient recored managment',
+        'Email notification for appointment',
       ],
-      getStarted: "/register?role=DOCTOR&plan=free",
+      getStarted: '/register?role=DOCTOR&plan=free',
     },
     {
-      name: "Proffetional",
-      desc: "Perfect for small to medium sized clinics.",
+      name: 'Proffetional',
+      desc: 'Perfect for small to medium sized clinics.',
       price: 59.9,
       free: 2,
       isMostPop: true,
       features: [
-        "Unlimedted appointments",
-        "Advanced patient record managment",
-        "SMS reminder for appointment",
-        "Customizable clinical profile",
+        'Unlimedted appointments',
+        'Advanced patient record managment',
+        'SMS reminder for appointment',
+        'Customizable clinical profile',
       ],
-      getStarted: "/register?role=DOCTOR&plan=proffetional",
+      getStarted: '/register?role=DOCTOR&plan=proffetional',
     },
     {
-      name: "Enterprise",
-      desc: "Tailored for large healthcare institutions and Hospitals.",
+      name: 'Enterprise',
+      desc: 'Tailored for large healthcare institutions and Hospitals.',
       price: 100,
       free: 0,
       isMostPop: false,
       features: [
-        "All features from the standard plan",
-        "Multi-provider support",
-        "Priority customer support",
-        "Integration with electronic health records (EHR) systems",
+        'All features from the standard plan',
+        'Multi-provider support',
+        'Priority customer support',
+        'Integration with electronic health records (EHR) systems',
       ],
-      getStarted: "/register?role=DOCTOR&plan=enterprise",
+      getStarted: '/register?role=DOCTOR&plan=enterprise',
     },
   ];
 
@@ -62,8 +57,8 @@ export default function Pricing() {
           </h3>
           <div className="mt-3 max-w-xl">
             <p className="leading-7 [&:not(:first-child)]:mt-6 dark:text-slate-400">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
-              efficitur consequat nunc.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam efficitur consequat
+              nunc.
             </p>
           </div>
         </div>
@@ -72,7 +67,7 @@ export default function Pricing() {
             <div
               key={idx}
               className={`relative flex-1 flex items-stretch flex-col rounded-xl border-2 mt-6 sm:mt-0 ${
-                item.isMostPop ? "mt-10" : ""
+                item.isMostPop ? 'mt-10' : ''
               }`}
             >
               {item.isMostPop ? (
@@ -80,15 +75,14 @@ export default function Pricing() {
                   Most popular
                 </span>
               ) : (
-                ""
+                ''
               )}
               <div className="p-8 space-y-4 border-b">
                 <span className="text-indigo-600 font-bold uppercase tracking-widest">
                   {item.name}
                 </span>
                 <div className="text-gray-800 dark:text-gray-300 text-3xl font-semibold">
-                  {item.price} Birr{" "}
-                  <span className="text-xl text-gray-600 font-normal">/mo</span>
+                  {item.price} Birr <span className="text-xl text-gray-600 font-normal">/mo</span>
                 </div>
                 <p className="text-xs">{item.desc}</p>
                 <div className="flex">
@@ -101,10 +95,7 @@ export default function Pricing() {
                         </button>
                       </TooltipTrigger>
                       <TooltipContent className="bg-slate-900 text-white">
-                        <p>
-                          PayPal/Stripe will charge their regular transaction
-                          fee
-                        </p>
+                        <p>PayPal/Stripe will charge their regular transaction fee</p>
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>

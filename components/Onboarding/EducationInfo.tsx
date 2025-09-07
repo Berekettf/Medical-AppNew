@@ -1,15 +1,15 @@
-"use client";
-import { EducationalFormProps} from "@/types/types";
-import { useForm } from "react-hook-form";
-import TextInput from "../formInput/TextInput";
-import SubmitButton from "../formInput/SubmitButton";
-import { useState } from "react";
-import toast from "react-hot-toast";
-import { StepInputProps } from "./BiodataForm";
-import SelectInput from "../formInput/SelectInput";
-import StringInputForm from "../formInput/StringInputForm";
-import { updateProfile } from "@/actions/onboarding";
-import { useRouter } from "next/navigation";
+'use client';
+import { EducationalFormProps } from '@/types/types';
+import { useForm } from 'react-hook-form';
+import TextInput from '../formInput/TextInput';
+import SubmitButton from '../formInput/SubmitButton';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
+import { StepInputProps } from './BiodataForm';
+import SelectInput from '../formInput/SelectInput';
+import StringInputForm from '../formInput/StringInputForm';
+import { updateProfile } from '@/actions/onboarding';
+import { useRouter } from 'next/navigation';
 
 export default function EducationInfo({
   userId,
@@ -20,21 +20,21 @@ export default function EducationInfo({
   description,
 }: StepInputProps) {
   const [specialities, setSpecialities] = useState<string[]>([]);
-  const [option, setOption] = useState<string>("");
+  const [option, setOption] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
   //const [educationalFiles, setEducationalFiles] = useState<File[]>([]);
   const sepecialityOption = [
     {
-      label: "Medicne",
-      value: "medicne",
+      label: 'Medicne',
+      value: 'medicne',
     },
     {
-      label: "Pharmacy",
-      value: "Pharmacy",
+      label: 'Pharmacy',
+      value: 'Pharmacy',
     },
     {
-      label: "Nurse",
-      value: "nerse",
+      label: 'Nurse',
+      value: 'nerse',
     },
   ];
   const router = useRouter();
@@ -47,27 +47,26 @@ export default function EducationInfo({
   } = useForm<EducationalFormProps>();
 
   async function onSubmit(data: EducationalFormProps) {
-    setIsLoading(true); 
-    data.page = page; 
-    data.otherSpecialities = specialities; 
-    data.primerySpecialization= option;
-    data.graduationYear= Number(data.graduationYear);
-    
+    setIsLoading(true);
+    data.page = page;
+    data.otherSpecialities = specialities;
+    data.primerySpecialization = option;
+    data.graduationYear = Number(data.graduationYear);
+
     try {
       const res = await updateProfile(formId, data);
       if (res?.status === 201) {
         router.push(`/onboarding/${userId}?page=${nextPage}`);
       } else {
-        throw new Error("Profile update failed!");
+        throw new Error('Profile update failed!');
       }
     } catch (error) {
-      console.error("Profile update error:", error);
-      toast.error("An error occurred while updating your profile.");
+      toast.error('An error occurred while updating your profile.');
     } finally {
-      setIsLoading(false);  // Ensure this is always called
+      setIsLoading(false); // Ensure this is always called
     }
   }
-  
+
   return (
     <div className="w-full">
       <div className="grid gap-2 text-center border-b border-gray-200 pb-4">
@@ -110,7 +109,7 @@ export default function EducationInfo({
             itemTitle="Other Speciality"
             className="col-span-full sm:col-span-1"
           />
-         { /*<MultipleFileUploads
+          {/*<MultipleFileUploads
             label="Attach Documents"
             files={educationalFiles}
             setFiles={setEducationalFiles}

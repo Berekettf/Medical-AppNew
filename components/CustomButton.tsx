@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 type CustomButtonProps = {
   title: String;
@@ -7,12 +7,7 @@ type CustomButtonProps = {
   href?: string;
   className?: string;
 };
-export function CustomButton({
-  title,
-  icon,
-  href,
-  className,
-}: CustomButtonProps) {
+export function CustomButton({ title, icon, href, className }: CustomButtonProps) {
   const Icon = icon;
   return (
     <>
